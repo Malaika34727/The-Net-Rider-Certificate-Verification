@@ -1,0 +1,462 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
+
+/* =====================================
+   PROOFMARK - PIXEL PERFECT LOGIN
+===================================== */
+
+:root {
+    --pm-navy: #0F172A;      
+    --pm-navy-light: #1E293B;
+    --pm-gold: #D4AF70;
+    --pm-gold-hover: #C29E5E;
+    --pm-white: #FFFFFF;
+    --pm-bg: #F8FAFC;
+    --pm-muted: #64748B;
+    --pm-border: #E2E8F0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body, #root {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; 
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--pm-navy);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =====================================
+   SPLIT LAYOUT
+===================================== */
+
+.login-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* =====================================
+   LEFT BRAND PANEL (Dark)
+===================================== */
+
+.login-brand-section {
+    background-color: var(--pm-navy);
+    background-image: 
+        radial-gradient(circle at 10% 10%, rgba(212, 175, 112, 0.08) 0%, transparent 60%),
+        radial-gradient(circle at 90% 90%, rgba(255, 255, 255, 0.02) 0%, transparent 50%);
+    
+    color: white;
+    padding: 60px 80px; 
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+    align-items: flex-start; 
+    
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative Ring */
+.login-brand-section::before {
+    content: '';
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border: 1px solid rgba(212, 175, 112, 0.06);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* New Logo Wrapper with Glow */
+.brand-top {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.logo-glow-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+/* The Magic Filter: Removes white, keeps dark blue and gold */
+.brand-logo-img {
+    height: 50px; 
+    width: auto;
+    object-fit: contain;
+    display: block;
+    
+    /* This combination removes the white background while keeping the logo colors vibrant */
+    mix-blend-mode: multiply;
+    filter: invert(1) contrast(1.5) brightness(1.2) drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+}
+
+/* Middle Content */
+.brand-content {
+    position: relative;
+    z-index: 2;
+    max-width: 500px;
+    margin: 20px 0; 
+    text-align: left; 
+}
+
+.brand-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--pm-gold);
+    margin-bottom: 24px;
+}
+
+.eyebrow-line {
+    width: 32px;
+    height: 2px;
+    background: var(--pm-gold);
+}
+
+.brand-content h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(38px, 3.5vw, 52px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+    color: var(--pm-white);
+}
+
+.brand-content h1 span {
+    color: var(--pm-gold);
+}
+
+.brand-content > p {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    max-width: 420px;
+}
+
+/* Features */
+.brand-features {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.brand-feature {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+}
+
+.feature-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    background: rgba(212, 175, 112, 0.08);
+    border: 1px solid rgba(212, 175, 112, 0.15);
+    border-radius: 14px;
+    color: var(--pm-gold);
+    flex-shrink: 0;
+}
+
+.brand-feature strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--pm-white);
+}
+
+.brand-feature small {
+    display: block;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Left Footer */
+.brand-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.35);
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.footer-divider {
+    width: 4px;
+    height: 4px;
+    background: var(--pm-gold);
+    border-radius: 50%;
+}
+
+/* =====================================
+   RIGHT LOGIN PANEL (Light)
+===================================== */
+
+.login-form-section {
+    background: var(--pm-white);
+    padding: 60px 80px;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    position: relative;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-heading {
+    text-align: center; 
+    margin-bottom: 40px;
+}
+
+.welcome-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--pm-gold-hover);
+    background: #FDF8EF;
+    padding: 8px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #F3E5C9;
+}
+
+.login-heading h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 34px;
+    font-weight: 600;
+    color: var(--pm-navy);
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.login-heading p {
+    font-size: 15px;
+    color: var(--pm-muted);
+}
+
+/* Form Elements */
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--pm-navy);
+    margin-bottom: 10px;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    height: 56px;
+    padding: 0 16px;
+    background: var(--pm-bg);
+    border: 1px solid var(--pm-border);
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+/* Removes ugly blue browser highlights */
+.input-wrapper input:-webkit-autofill,
+.input-wrapper input:-webkit-autofill:hover, 
+.input-wrapper input:-webkit-autofill:focus, 
+.input-wrapper input:-webkit-autofill:active{
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.input-wrapper:focus-within {
+    background: var(--pm-white);
+    border-color: var(--pm-gold);
+    box-shadow: 0 0 0 4px rgba(212, 175, 112, 0.15);
+}
+
+.input-icon {
+    color: var(--pm-muted);
+    margin-right: 14px;
+    flex-shrink: 0;
+}
+
+.input-wrapper:focus-within .input-icon {
+    color: var(--pm-gold-hover);
+}
+
+.input-wrapper input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: var(--pm-navy);
+    outline: none;
+}
+
+.input-wrapper input::placeholder {
+    color: #94A3B8;
+}
+
+.password-toggle {
+    background: none;
+    border: none;
+    color: var(--pm-muted);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    padding: 4px;
+    transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: var(--pm-navy);
+}
+
+/* Error */
+.login-error {
+    padding: 14px;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: 10px;
+    color: #DC2626;
+    font-size: 14px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+/* Button */
+.login-submit {
+    width: 100%;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--pm-navy);
+    color: var(--pm-white);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 10px;
+}
+
+.login-submit:hover:not(:disabled) {
+    background: var(--pm-navy-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.4);
+}
+
+.login-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.login-spinner {
+    width: 22px;
+    height: 22px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* Security Note */
+.login-security {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--pm-muted);
+}
+
+.login-security svg {
+    color: var(--pm-gold);
+}
+
+/* Right Footer */
+.form-bottom {
+    position: absolute;
+    bottom: 40px;
+    left: 80px;
+    right: 80px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #94A3B8;
+}
+
+/* =====================================
+   ANIMATIONS & RESPONSIVE
+===================================== */
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 1024px) {
+    .login-page {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+    }
+
+    .login-brand-section {
+        display: none;
+    }
+
+    .login-form-section {
+        padding: 40px 24px;
+        min-height: 100vh;
+    }
+
+    .form-bottom {
+        position: relative;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        margin-top: 60px;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+}
