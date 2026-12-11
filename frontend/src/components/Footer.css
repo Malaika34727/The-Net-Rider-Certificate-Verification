@@ -1,0 +1,146 @@
+
+.pm-footer {
+    width: 100%;
+    background: #101D32;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+}
+
+.pm-footer-main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 65px 35px 55px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr 1.2fr;
+    gap: 45px;
+}
+
+/* Brand */
+
+.pm-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.pm-footer-logo img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+}
+
+.pm-footer-brand > p {
+    max-width: 260px;
+    margin-top: 20px;
+    color: #AAB5C5;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.pm-footer-tagline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    color: #D4AF70;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Links */
+
+.pm-footer-links,
+.pm-footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.pm-footer-links h3,
+.pm-footer-contact h3 {
+    margin-bottom: 7px;
+    color: #D4AF70;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+}
+
+.pm-footer-links a {
+    color: #AAB5C5;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.pm-footer-links a:hover {
+    color: #D4AF70;
+    transform: translateX(4px);
+}
+
+/* Contact */
+
+.pm-footer-contact > a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #AAB5C5;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.pm-footer-contact > a:hover {
+    color: #D4AF70;
+}
+
+.pm-footer-contact-link {
+    margin-top: 5px;
+}
+
+/* Bottom */
+
+.pm-footer-bottom {
+    max-width: 1250px;
+    margin: auto;
+    padding: 22px 35px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.pm-footer-bottom p {
+    color: #8997AA;
+    font-size: 11px;
+}
+
+.pm-footer-bottom-tagline {
+    color: #D4AF70 !important;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .pm-footer-main {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+}
+
+@media (max-width: 550px) {
+    .pm-footer-main {
+        grid-template-columns: 1fr;
+        padding: 45px 25px;
+        gap: 35px;
+    }
+
+    .pm-footer-bottom {
+        padding: 20px 25px;
+        flex-direction: column;
+        text-align: center;
+    }
+}
