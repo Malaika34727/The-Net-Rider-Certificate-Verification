@@ -13,8 +13,9 @@ import {
     X,
     LogOut,
     ShieldCheck,
-    Users,
-    Pencil
+    Pencil,
+    Ban,
+    Layers
 } from "lucide-react";
 
 import api from "../services/api";
@@ -28,14 +29,29 @@ function ManageCertificates() {
     const [errorMessage, setErrorMessage] = useState("");
     const [searchTerm, setSearchTerm] = useState("");
     const [statusFilter, setStatusFilter] = useState("All");
+    const [categoryFilter, setCategoryFilter] = useState("All");
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [deletingId, setDeletingId] = useState(null);
 
-    const admin = JSON.parse(
-        localStorage.getItem("proofmark_admin") || "{}"
-    );
+    // Safely get admin details
+    const getAdminDetails = () => {
+        try {
+            return JSON.parse(
+                localStorage.getItem("proofmark_admin") || "{}"
+            );
+        } catch {
+            return {};
+        }
+    };
 
-    // FETCH CERTIFICATES
+    const admin = getAdminDetails();
+
+    const adminDisplayName =
+        admin.username && !/proofmark/i.test(admin.username)
+            ? admin.username
+            : "Administrator";
+
+    // Fetch certificates
     const fetchCertificates = async () => {
         try {
             setLoading(true);
@@ -62,25 +78,104 @@ function ManageCertificates() {
         fetchCertificates();
     }, []);
 
-    // SEARCH AND FILTER
+    // Get holder name for all categories
+    const getHolderName = (certificate) => {
+        return (
+            certificate.holder_name ||
+            certificate.student_name ||
+            certificate.employee_name ||
+            certificate.intern_name ||
+            certificate.university_student_name ||
+            certificate.participant_name ||
+            "—"
+        );
+    };
+
+    // Get category name
+    const getCategoryName = (category) => {
+        const categories = {
+            student: "Student",
+            employee: "Employee",
+            internship: "Internship",
+            university: "University",
+            seminar: "Seminar"
+        };
+
+        return categories[category?.toLowerCase()] || category || "—";
+    };
+
+    // Get category-specific certificate detail
+    const getCertificateDetail = (certificate) => {
+        const category = certificate.category?.toLowerCase();
+
+        switch (category) {
+            case "student":
+                return certificate.course_name || "—";
+
+            case "employee":
+                return certificate.designation || "—";
+
+            case "internship":
+                return certificate.internship_role || "—";
+
+            case "university":
+                return certificate.event_name || "—";
+
+            case "seminar":
+                return certificate.seminar_name || "—";
+
+            default:
+                return (
+                    certificate.course_name ||
+                    certificate.designation ||
+                    certificate.internship_role ||
+                    certificate.event_name ||
+                    certificate.seminar_name ||
+                    "—"
+                );
+        }
+    };
+
+    // Search and filter
     const filteredCertificates = useMemo(() => {
         return certificates.filter((certificate) => {
             const search = searchTerm.toLowerCase().trim();
 
+            const holderName = getHolderName(certificate).toLowerCase();
+            const certificateId =
+                certificate.certificate_id?.toLowerCase() || "";
+            const detail =
+                getCertificateDetail(certificate).toLowerCase();
+
             const matchesSearch =
-                certificate.certificate_id?.toLowerCase().includes(search) ||
-                certificate.student_name?.toLowerCase().includes(search) ||
-                certificate.course_name?.toLowerCase().includes(search);
+                certificateId.includes(search) ||
+                holderName.includes(search) ||
+                detail.includes(search);
 
             const matchesStatus =
                 statusFilter === "All" ||
-                certificate.status === statusFilter;
+                certificate.status?.toLowerCase() ===
+                    statusFilter.toLowerCase();
 
-            return matchesSearch && matchesStatus;
+            const matchesCategory =
+                categoryFilter === "All" ||
+                certificate.category?.toLowerCase() ===
+                    categoryFilter.toLowerCase();
+
+            return (
+                matchesSearch &&
+                matchesStatus &&
+                matchesCategory
+            );
         });
-    }, [certificates, searchTerm, statusFilter]);
+    }, [
+        certificates,
+        searchTerm,
+        statusFilter,
+        categoryFilter
+    ]);
 
-    // DELETE CERTIFICATE
+    // Delete certificate
     const handleDelete = async (id, certificateId) => {
         const confirmed = window.confirm(
             `Are you sure you want to delete certificate ${certificateId}?`
@@ -94,7 +189,9 @@ function ManageCertificates() {
             await api.delete(`/certificates/${id}`);
 
             setCertificates((previous) =>
-                previous.filter((certificate) => certificate.id !== id)
+                previous.filter(
+                    (certificate) => certificate.id !== id
+                )
             );
 
         } catch (error) {
@@ -109,12 +206,12 @@ function ManageCertificates() {
         }
     };
 
-    // EDIT CERTIFICATE
+    // Edit certificate
     const handleEdit = (id) => {
         navigate(`/admin/edit-certificate/${id}`);
     };
 
-    // LOGOUT
+    // Logout
     const handleLogout = () => {
         localStorage.removeItem("proofmark_token");
         localStorage.removeItem("proofmark_admin");
@@ -122,7 +219,7 @@ function ManageCertificates() {
         navigate("/admin/login", { replace: true });
     };
 
-    // FORMAT DATE
+    // Format date
     const formatDate = (date) => {
         if (!date) return "—";
 
@@ -139,10 +236,21 @@ function ManageCertificates() {
         });
     };
 
+    // Statistics
+    const totalCertificates = certificates.length;
+
+    const activeCertificates = certificates.filter(
+        (item) => item.status?.toLowerCase() === "active"
+    ).length;
+
+    const revokedCertificates = certificates.filter(
+        (item) => item.status?.toLowerCase() === "revoked"
+    ).length;
+
     return (
         <div className="dashboard-layout">
 
-            {/* MOBILE OVERLAY */}
+            {/* Mobile Overlay */}
             {sidebarOpen && (
                 <div
                     className="sidebar-overlay"
@@ -150,7 +258,7 @@ function ManageCertificates() {
                 />
             )}
 
-            {/* SIDEBAR */}
+            {/* Sidebar */}
             <aside
                 className={`dashboard-sidebar ${
                     sidebarOpen ? "open" : ""
@@ -161,7 +269,7 @@ function ManageCertificates() {
 
                     <img
                         src="/logo.png"
-                        alt="Proofmark Logo"
+                        alt="The Net Rider Logo"
                         className="sidebar-logo-img"
                     />
 
@@ -181,7 +289,10 @@ function ManageCertificates() {
 
                     <button
                         className="nav-item"
-                        onClick={() => navigate("/admin/dashboard")}
+                        onClick={() => {
+                            navigate("/admin/dashboard");
+                            setSidebarOpen(false);
+                        }}
                     >
                         <LayoutDashboard size={19} />
                         <span>Dashboard</span>
@@ -197,7 +308,10 @@ function ManageCertificates() {
 
                     <button
                         className="nav-item"
-                        onClick={() => navigate("/admin/add-certificate")}
+                        onClick={() => {
+                            navigate("/admin/add-certificate");
+                            setSidebarOpen(false);
+                        }}
                     >
                         <PlusCircle size={19} />
                         <span>Add Certificate</span>
@@ -205,20 +319,17 @@ function ManageCertificates() {
 
                 </nav>
 
-                {/* SIDEBAR BOTTOM */}
+                {/* Sidebar Bottom */}
                 <div className="sidebar-bottom">
 
                     <div className="admin-profile">
 
                         <div className="profile-avatar">
-                            {admin.username?.charAt(0)?.toUpperCase() || "A"}
+                            {adminDisplayName.charAt(0).toUpperCase()}
                         </div>
 
                         <div className="profile-info">
-                            <strong>
-                                {admin.username || "Administrator"}
-                            </strong>
-
+                            <strong>{adminDisplayName}</strong>
                             <span>Super Admin</span>
                         </div>
 
@@ -229,17 +340,17 @@ function ManageCertificates() {
                         onClick={handleLogout}
                     >
                         <LogOut size={18} />
-                        Logout
+                        <span>Logout</span>
                     </button>
 
                 </div>
 
             </aside>
 
-            {/* MAIN CONTENT */}
+            {/* Main Content */}
             <main className="dashboard-main">
 
-                {/* HEADER */}
+                {/* Header */}
                 <header className="dashboard-header">
 
                     <button
@@ -250,9 +361,8 @@ function ManageCertificates() {
                         <Menu size={24} />
                     </button>
 
-                    <div>
+                    <div className="header-title">
                         <h1>Manage Certificates</h1>
-
                         <p>
                             View, search and manage certificate records.
                         </p>
@@ -265,27 +375,30 @@ function ManageCertificates() {
 
                 </header>
 
-                {/* PAGE CONTENT */}
+                {/* Page Content */}
                 <section className="dashboard-content">
 
-                    {/* PAGE INTRO */}
+                    {/* Page Intro */}
                     <div className="manage-intro">
 
                         <div>
                             <span className="manage-eyebrow">
-                                CERTIFICATE RECORDS
+                                THE NET RIDER | CERTIFICATE MANAGEMENT
                             </span>
 
                             <h2>All Certificates</h2>
 
                             <p>
-                                Manage all certificates stored in your database.
+                                Manage all certificate categories
+                                from one place.
                             </p>
                         </div>
 
                         <button
                             className="manage-add-button"
-                            onClick={() => navigate("/admin/add-certificate")}
+                            onClick={() =>
+                                navigate("/admin/add-certificate")
+                            }
                         >
                             <PlusCircle size={18} />
                             Add Certificate
@@ -293,20 +406,19 @@ function ManageCertificates() {
 
                     </div>
 
-                    {/* SUMMARY CARDS */}
+                    {/* Summary Cards */}
                     <div className="manage-summary">
 
                         <div className="manage-stat-card total">
 
                             <div className="manage-stat-icon blue">
-                                <Award size={30} />
+                                <Award size={26} />
                             </div>
 
                             <div className="manage-stat-info">
                                 <span>Total Certificates</span>
-
                                 <strong>
-                                    {loading ? "..." : certificates.length}
+                                    {loading ? "..." : totalCertificates}
                                 </strong>
                             </div>
 
@@ -314,19 +426,14 @@ function ManageCertificates() {
 
                         <div className="manage-stat-card active">
 
-                            <div className="manage-stat-icon gold">
-                                <ShieldCheck size={30} />
+                            <div className="manage-stat-icon steel">
+                                <ShieldCheck size={26} />
                             </div>
 
                             <div className="manage-stat-info">
                                 <span>Active Certificates</span>
-
                                 <strong>
-                                    {loading
-                                        ? "..."
-                                        : certificates.filter(
-                                            (item) => item.status === "Active"
-                                        ).length}
+                                    {loading ? "..." : activeCertificates}
                                 </strong>
                             </div>
 
@@ -335,33 +442,40 @@ function ManageCertificates() {
                         <div className="manage-stat-card revoked">
 
                             <div className="manage-stat-icon red">
-                                <Users size={30} />
+                                <Ban size={26} />
                             </div>
 
                             <div className="manage-stat-info">
                                 <span>Revoked Certificates</span>
-
                                 <strong>
-                                    {loading
-                                        ? "..."
-                                        : certificates.filter(
-                                            (item) => item.status === "Revoked"
-                                        ).length}
+                                    {loading ? "..." : revokedCertificates}
                                 </strong>
+                            </div>
+
+                        </div>
+
+                        <div className="manage-stat-card categories">
+
+                            <div className="manage-stat-icon silver">
+                                <Layers size={26} />
+                            </div>
+
+                            <div className="manage-stat-info">
+                                <span>Certificate Categories</span>
+                                <strong>5</strong>
                             </div>
 
                         </div>
 
                     </div>
 
-                    {/* CERTIFICATE TABLE */}
+                    {/* Certificate Table Card */}
                     <div className="manage-table-card">
 
                         <div className="manage-table-heading">
 
                             <div>
                                 <h3>Certificate Directory</h3>
-
                                 <p>
                                     {filteredCertificates.length} record(s) found
                                 </p>
@@ -372,13 +486,16 @@ function ManageCertificates() {
                                 onClick={fetchCertificates}
                                 disabled={loading}
                             >
-                                <RefreshCw size={16} />
+                                <RefreshCw
+                                    size={16}
+                                    className={loading ? "refreshing" : ""}
+                                />
                                 Refresh
                             </button>
 
                         </div>
 
-                        {/* SEARCH AND FILTER */}
+                        {/* Search and Filters */}
                         <div className="manage-toolbar">
 
                             <div className="manage-search">
@@ -386,7 +503,7 @@ function ManageCertificates() {
 
                                 <input
                                     type="text"
-                                    placeholder="Search ID, student or course..."
+                                    placeholder="Search ID, holder name or detail..."
                                     value={searchTerm}
                                     onChange={(event) =>
                                         setSearchTerm(event.target.value)
@@ -396,10 +513,27 @@ function ManageCertificates() {
 
                             <select
                                 className="manage-filter"
+                                value={categoryFilter}
+                                onChange={(event) =>
+                                    setCategoryFilter(event.target.value)
+                                }
+                                aria-label="Filter by category"
+                            >
+                                <option value="All">All Categories</option>
+                                <option value="student">Student</option>
+                                <option value="employee">Employee</option>
+                                <option value="internship">Internship</option>
+                                <option value="university">University</option>
+                                <option value="seminar">Seminar</option>
+                            </select>
+
+                            <select
+                                className="manage-filter"
                                 value={statusFilter}
                                 onChange={(event) =>
                                     setStatusFilter(event.target.value)
                                 }
+                                aria-label="Filter by status"
                             >
                                 <option value="All">All Statuses</option>
                                 <option value="Active">Active</option>
@@ -408,14 +542,14 @@ function ManageCertificates() {
 
                         </div>
 
-                        {/* ERROR MESSAGE */}
+                        {/* Error Message */}
                         {errorMessage && (
                             <div className="manage-error">
                                 {errorMessage}
                             </div>
                         )}
 
-                        {/* TABLE */}
+                        {/* Table */}
                         <div className="manage-table-wrapper">
 
                             <table className="manage-table">
@@ -423,12 +557,13 @@ function ManageCertificates() {
                                 <thead>
                                     <tr>
                                         <th>Certificate ID</th>
-                                        <th>Student Name</th>
-                                        <th>Course</th>
+                                        <th>Holder Name</th>
+                                        <th>Category</th>
+                                        <th>Certificate Detail</th>
                                         <th>Issue Date</th>
                                         <th>Expiry Date</th>
                                         <th>Status</th>
-                                        <th>Action</th>
+                                        <th>Actions</th>
                                     </tr>
                                 </thead>
 
@@ -437,7 +572,7 @@ function ManageCertificates() {
                                     {loading ? (
 
                                         <tr>
-                                            <td colSpan="7" className="manage-empty">
+                                            <td colSpan="8" className="manage-empty">
                                                 Loading certificate records...
                                             </td>
                                         </tr>
@@ -445,7 +580,7 @@ function ManageCertificates() {
                                     ) : errorMessage ? (
 
                                         <tr>
-                                            <td colSpan="7" className="manage-empty">
+                                            <td colSpan="8" className="manage-empty">
                                                 Could not load records.
                                             </td>
                                         </tr>
@@ -453,7 +588,7 @@ function ManageCertificates() {
                                     ) : filteredCertificates.length === 0 ? (
 
                                         <tr>
-                                            <td colSpan="7" className="manage-empty">
+                                            <td colSpan="8" className="manage-empty">
                                                 No matching certificates found.
                                             </td>
                                         </tr>
@@ -465,15 +600,23 @@ function ManageCertificates() {
                                             <tr key={certificate.id}>
 
                                                 <td className="manage-certificate-id">
-                                                    {certificate.certificate_id}
+                                                    {certificate.certificate_id || "—"}
                                                 </td>
 
                                                 <td>
-                                                    {certificate.student_name}
+                                                    {getHolderName(certificate)}
                                                 </td>
 
                                                 <td>
-                                                    {certificate.course_name}
+                                                    <span className="category-label">
+                                                        {getCategoryName(
+                                                            certificate.category
+                                                        )}
+                                                    </span>
+                                                </td>
+
+                                                <td>
+                                                    {getCertificateDetail(certificate)}
                                                 </td>
 
                                                 <td>
@@ -490,13 +633,12 @@ function ManageCertificates() {
                                                             certificate.status?.toLowerCase()
                                                         }`}
                                                     >
-                                                        {certificate.status}
+                                                        {certificate.status || "Unknown"}
                                                     </span>
                                                 </td>
 
                                                 <td className="manage-action-cell">
 
-                                                    {/* EDIT BUTTON */}
                                                     <button
                                                         className="manage-edit-button"
                                                         title="Edit certificate"
@@ -504,11 +646,10 @@ function ManageCertificates() {
                                                             handleEdit(certificate.id)
                                                         }
                                                     >
-                                                        <Pencil size={16} />
+                                                        <Pencil size={15} />
                                                         Edit
                                                     </button>
 
-                                                    {/* DELETE BUTTON */}
                                                     <button
                                                         className="manage-delete-button"
                                                         title="Delete certificate"
@@ -522,7 +663,7 @@ function ManageCertificates() {
                                                             )
                                                         }
                                                     >
-                                                        <Trash2 size={16} />
+                                                        <Trash2 size={15} />
 
                                                         {deletingId === certificate.id
                                                             ? "Deleting..."
@@ -541,6 +682,11 @@ function ManageCertificates() {
 
                             </table>
 
+                        </div>
+
+                        <div className="manage-table-footer">
+                            Showing {filteredCertificates.length} of{" "}
+                            {certificates.length} certificates
                         </div>
 
                     </div>

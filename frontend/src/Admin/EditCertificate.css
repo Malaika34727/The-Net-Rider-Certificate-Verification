@@ -1,7 +1,18 @@
 
 /* =========================================
-   PROOFMARK - EDIT CERTIFICATE
+   THE NET RIDER - EDIT CERTIFICATE
 ========================================= */
+
+.edit-dashboard-layout {
+    min-height: 100vh;
+    height: auto;
+}
+
+.edit-content {
+    min-height: calc(100vh - 80px);
+    height: auto;
+    padding-bottom: 40px;
+}
 
 .edit-page-intro {
     display: flex;
@@ -14,7 +25,7 @@
 
 .edit-eyebrow {
     display: inline-block;
-    color: #C18D3F;
+    color: #647987;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -22,14 +33,14 @@
 }
 
 .edit-page-intro h2 {
-    color: #14233D;
+    color: #142638;
     font-family: "Poppins", sans-serif;
     font-size: 28px;
     margin-bottom: 7px;
 }
 
 .edit-page-intro p {
-    color: #7C8AA3;
+    color: #71818D;
     font-size: 14px;
 }
 
@@ -40,16 +51,18 @@
     gap: 8px;
     padding: 12px 17px;
     background: #FFFFFF;
-    color: #26364D;
-    border: 1px solid #E0E6EF;
+    color: #142638;
+    border: 1px solid #DCE3E8;
     border-radius: 10px;
     font-size: 13px;
     font-weight: 600;
+    cursor: pointer;
     transition: 0.25s ease;
 }
 
 .edit-back-button:hover {
-    background: #F1F4F9;
+    background: #F1F5F7;
+    border-color: #647987;
     transform: translateY(-2px);
 }
 
@@ -61,9 +74,9 @@
     padding: 30px;
     margin-bottom: 40px;
     background: #FFFFFF;
-    border: 1px solid #E5EAF2;
+    border: 1px solid #DFE6EA;
     border-radius: 19px;
-    box-shadow: 0 9px 30px rgba(20, 35, 61, 0.055);
+    box-shadow: 0 9px 30px rgba(20, 38, 56, 0.055);
 }
 
 .edit-form-heading {
@@ -72,7 +85,7 @@
     gap: 15px;
     padding-bottom: 24px;
     margin-bottom: 27px;
-    border-bottom: 1px solid #EDF0F5;
+    border-bottom: 1px solid #E9EEF1;
 }
 
 .edit-heading-icon {
@@ -82,21 +95,56 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #B58B4B;
-    background: #FFF5DF;
+    color: #FFFFFF;
+    background: #142638;
     border-radius: 15px;
 }
 
 .edit-form-heading h3 {
-    color: #14233D;
+    color: #142638;
     font-family: "Poppins", sans-serif;
     font-size: 18px;
     margin-bottom: 5px;
 }
 
 .edit-form-heading p {
-    color: #8591A4;
+    color: #7C8C97;
     font-size: 13px;
+}
+
+/* READ ONLY INFORMATION */
+
+.edit-readonly-info,
+.edit-category-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    background: #F3F6F8;
+    border: 1px solid #DCE4E9;
+    border-radius: 11px;
+}
+
+.edit-readonly-info span,
+.edit-category-info span {
+    color: #71818D;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.edit-readonly-info strong,
+.edit-category-info strong {
+    color: #142638;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.edit-readonly-info small {
+    color: #7C8C97;
+    font-size: 11px;
 }
 
 /* FORM GRID */
@@ -119,13 +167,13 @@
 }
 
 .edit-field label {
-    color: #26364D;
+    color: #263B4B;
     font-size: 13px;
     font-weight: 700;
 }
 
 .edit-field label span {
-    color: #D04450;
+    color: #C43D4D;
     margin-left: 4px;
 }
 
@@ -135,9 +183,9 @@
     height: 49px;
     padding: 0 14px;
     outline: none;
-    color: #26364D;
-    background: #FAFBFD;
-    border: 1px solid #DDE4EE;
+    color: #263B4B;
+    background: #FAFBFC;
+    border: 1px solid #DCE4E9;
     border-radius: 10px;
     font-family: "Inter", sans-serif;
     font-size: 13px;
@@ -146,17 +194,17 @@
 
 .edit-field input:focus,
 .edit-field select:focus {
-    border-color: #C49A58;
+    border-color: #647987;
     background: #FFFFFF;
-    box-shadow: 0 0 0 3px rgba(196, 154, 88, 0.12);
+    box-shadow: 0 0 0 3px rgba(100, 121, 135, 0.13);
 }
 
 .edit-field input::placeholder {
-    color: #A1AABC;
+    color: #A1ADB5;
 }
 
 .edit-field small {
-    color: #8A96A8;
+    color: #82919A;
     font-size: 11px;
 }
 
@@ -171,15 +219,15 @@
 }
 
 .edit-alert.error {
-    color: #B91C1C;
-    background: #FEF2F2;
-    border: 1px solid #FECACA;
+    color: #B42332;
+    background: #FFF1F2;
+    border: 1px solid #F5C6CB;
 }
 
 .edit-alert.success {
-    color: #147D50;
-    background: #EAF8F0;
-    border: 1px solid #BDE8CE;
+    color: #176B49;
+    background: #EDF8F2;
+    border: 1px solid #BFE5D0;
 }
 
 /* FORM ACTIONS */
@@ -191,7 +239,7 @@
     gap: 13px;
     margin-top: 32px;
     padding-top: 24px;
-    border-top: 1px solid #EDF0F5;
+    border-top: 1px solid #E9EEF1;
 }
 
 .edit-cancel-button,
@@ -205,29 +253,30 @@
     border-radius: 10px;
     font-size: 13px;
     font-weight: 700;
+    cursor: pointer;
     transition: all 0.25s ease;
 }
 
 .edit-cancel-button {
-    color: #526078;
-    background: #F5F7FA;
-    border: 1px solid #E1E6EF;
+    color: #52636F;
+    background: #F2F5F7;
+    border: 1px solid #DCE4E9;
 }
 
 .edit-cancel-button:hover {
-    background: #EAEFF5;
+    background: #E6ECEF;
 }
 
 .edit-save-button {
     color: #FFFFFF;
-    background: linear-gradient(135deg, #14233D, #263D60);
-    border: 1px solid #263D60;
-    box-shadow: 0 6px 16px rgba(20, 35, 61, 0.13);
+    background: linear-gradient(135deg, #142638, #304C60);
+    border: 1px solid #304C60;
+    box-shadow: 0 6px 16px rgba(20, 38, 56, 0.13);
 }
 
 .edit-save-button:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 9px 20px rgba(20, 35, 61, 0.2);
+    box-shadow: 0 9px 20px rgba(20, 38, 56, 0.2);
 }
 
 .edit-save-button:disabled,
@@ -245,12 +294,12 @@
     align-items: center;
     justify-content: center;
     gap: 14px;
-    color: #71809A;
+    color: #71818D;
     font-size: 14px;
 }
 
 .edit-loading svg {
-    color: #C49A58;
+    color: #647987;
     animation: editSpin 1s linear infinite;
 }
 

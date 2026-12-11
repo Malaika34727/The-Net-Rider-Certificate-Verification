@@ -1,0 +1,304 @@
+
+/* =========================================
+   THE NET RIDER - PREMIUM NAVBAR
+========================================= */
+
+.main-navbar {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(20, 38, 56, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(184, 197, 204, 0.18);
+    box-shadow: 0 8px 35px rgba(10, 25, 40, 0.18);
+    animation: navbarAppear 0.7s ease both;
+}
+
+.navbar-shine-line {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff,
+        #647987,
+        transparent
+    );
+    animation: navbarShine 5s linear infinite;
+}
+
+.navbar-container {
+    max-width: 1450px;
+    min-height: 88px;
+    padding: 0 6%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+/* BRAND */
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.navbar-logo {
+    width: 53px;
+    height: 53px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(184, 197, 204, 0.3);
+    overflow: hidden;
+    transition: 0.4s ease;
+}
+
+.navbar-logo img {
+    width: 88%;
+    height: 88%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+}
+
+.navbar-brand:hover .navbar-logo {
+    border-color: #ffffff;
+    box-shadow: 0 0 22px rgba(184, 197, 204, 0.35);
+    transform: translateY(-2px);
+}
+
+.navbar-brand:hover .navbar-logo img {
+    transform: scale(1.09);
+}
+
+.navbar-brand-text h2 {
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin: 0;
+}
+
+.navbar-brand-text span {
+    display: block;
+    color: #b8c5cc;
+    font-size: 9px;
+    letter-spacing: 2.3px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+/* NAVIGATION LINKS */
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.nav-link {
+    position: relative;
+    color: #d4dce1;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 0;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #ffffff, #647987);
+    border-radius: 5px;
+    transition: width 0.35s ease;
+}
+
+.nav-link:hover,
+.nav-link.active-link {
+    color: #ffffff;
+}
+
+.nav-link:hover::after,
+.nav-link.active-link::after {
+    width: 100%;
+}
+
+/* ADMIN BUTTON */
+
+.navbar-admin-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #142638;
+    background: linear-gradient(
+        120deg,
+        #ffffff,
+        #b8c5cc,
+        #e9eef1,
+        #ffffff
+    );
+    background-size: 200% 200%;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 5px 18px rgba(184, 197, 204, 0.12);
+    transition: all 0.4s ease;
+}
+
+.navbar-admin-btn:hover {
+    background-position: 100% 50%;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(184, 197, 204, 0.3);
+}
+
+/* MOBILE BUTTON */
+
+.navbar-menu-btn {
+    display: none;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(184, 197, 204, 0.3);
+    border-radius: 9px;
+    width: 43px;
+    height: 43px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease;
+}
+
+.navbar-menu-btn:hover {
+    background: rgba(184, 197, 204, 0.2);
+}
+
+/* ANIMATIONS */
+
+@keyframes navbarAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes navbarShine {
+    to {
+        left: 100%;
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .navbar-container {
+        padding: 0 4%;
+    }
+
+    .navbar-links {
+        gap: 20px;
+    }
+
+    .nav-link {
+        font-size: 12px;
+    }
+
+    .navbar-admin-btn {
+        padding: 11px 13px;
+    }
+}
+
+@media (max-width: 720px) {
+    .navbar-container {
+        min-height: 75px;
+    }
+
+    .navbar-logo {
+        width: 47px;
+        height: 47px;
+    }
+
+    .navbar-brand-text h2 {
+        font-size: 15px;
+    }
+
+    .navbar-menu-btn {
+        display: flex;
+    }
+
+    .navbar-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 20px 6% 25px;
+        background: #142638;
+        border-top: 1px solid rgba(184, 197, 204, 0.15);
+        border-bottom: 1px solid rgba(184, 197, 204, 0.2);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-12px);
+        transition: 0.3s ease;
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .navbar-links.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-link {
+        padding: 13px 5px;
+        font-size: 14px;
+    }
+
+    .nav-link::after {
+        bottom: 5px;
+    }
+
+    .navbar-admin-btn {
+        margin-top: 10px;
+        width: fit-content;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .main-navbar,
+    .navbar-shine-line {
+        animation: none;
+    }
+
+    .main-navbar *,
+    .main-navbar *::before,
+    .main-navbar *::after {
+        transition-duration: 0.01ms !important;
+    }
+}

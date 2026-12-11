@@ -1,6 +1,5 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
     Mail,
     Phone,
@@ -9,9 +8,13 @@ import {
     MessageSquare,
     ShieldCheck,
     Clock,
-    CheckCircle2
+    CheckCircle2,
+    Sparkles,
+    ArrowRight
 } from "lucide-react";
+
 import "./Contact.css";
+import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 function Contact() {
@@ -29,6 +32,7 @@ function Contact() {
             ...formData,
             [e.target.name]: e.target.value
         });
+
         setSubmitted(false);
     };
 
@@ -36,7 +40,8 @@ function Contact() {
         e.preventDefault();
 
         // Frontend demonstration only.
-        // Connect this form to a backend API to save messages.
+        // Connect to backend API to save messages.
+
         setSubmitted(true);
 
         setFormData({
@@ -50,117 +55,169 @@ function Contact() {
     return (
         <div className="contact-page">
 
-            {/* Navbar */}
-            <header className="contact-header">
-                <Link to="/" className="contact-logo">
-                    <img src="/logo.png" alt="Proofmark Logo" />
-                    <span>PROOFMARK</span>
-                </Link>
+            <Navbar />
 
-                <nav className="contact-nav">
-                    <Link to="/">Home</Link>
-                    <Link to="/about">About Us</Link>
-                    <Link to="/verify">Verify Certificate</Link>
-                    <Link to="/contact" className="active">Contact</Link>
-                </nav>
-            </header>
-
-            {/* Hero */}
+            {/* Hero Section */}
             <section className="contact-hero">
-                <span>WE ARE HERE TO HELP</span>
-                <h1>Let's Start a <strong>Conversation.</strong></h1>
-                <p>
-                    Have a question about certificate verification?
-                    Send us a message and let us know how we can help.
-                </p>
+
+                <div className="contact-hero-content">
+
+                    <span className="contact-hero-eyebrow">
+                        <Sparkles size={15} />
+                        WE ARE HERE TO HELP
+                    </span>
+
+                    <h1>
+                        Let's Start a
+                        <strong> Conversation.</strong>
+                    </h1>
+
+                    <p>
+                        Have a question about certificate verification?
+                        Need assistance? Get in touch with The Net Rider.
+                        Our team is here to help you.
+                    </p>
+
+                    <a href="#contact-form" className="contact-hero-btn">
+                        Contact Our Team
+                        <ArrowRight size={18} />
+                    </a>
+
+                </div>
+
+                <div className="contact-hero-decoration">
+                    <div className="contact-hero-circle contact-circle-one"></div>
+                    <div className="contact-hero-circle contact-circle-two"></div>
+
+                    <div className="contact-hero-shield">
+                        <ShieldCheck size={85} />
+                        <span>YOUR TRUST MATTERS</span>
+                    </div>
+                </div>
+
             </section>
 
-            {/* Contact Section */}
+            {/* Contact Main */}
             <main className="contact-main">
 
+                {/* Contact Information */}
                 <section className="contact-info">
 
                     <span className="contact-eyebrow">
                         GET IN TOUCH
                     </span>
 
-                    <h2>We'd Love to Hear From You</h2>
+                    <h2>
+                        We'd Love to
+                        <span> Hear From You</span>
+                    </h2>
 
                     <p className="contact-info-description">
                         Whether you have a question, need assistance
-                        or want to share feedback, you can reach us
-                        through the contact form.
+                        with certificate verification, or want to share
+                        feedback, feel free to contact us.
                     </p>
 
                     <div className="contact-info-list">
 
+                        {/* Email */}
                         <div className="contact-info-item">
+
                             <div className="contact-info-icon">
-                                <Mail size={22} />
+                                <Mail size={23} />
                             </div>
+
                             <div>
                                 <h3>Email Support</h3>
-                                <p>Contact us for general inquiries.</p>
-                                <a href="mailto:hello@proofmark.com">
-                                    hello@proofmark.com
+                                <p>Send us your questions and inquiries.</p>
+
+                                <a href="mailto:thenetrider295@gmail.com">
+                                    thenetrider295@gmail.com
                                 </a>
                             </div>
+
                         </div>
 
+                        {/* Phone */}
                         <div className="contact-info-item">
+
                             <div className="contact-info-icon">
-                                <Phone size={22} />
+                                <Phone size={23} />
                             </div>
+
                             <div>
                                 <h3>Phone Support</h3>
-                                <p>For assistance, contact our team.</p>
-                                <span>Contact details coming soon</span>
+                                <p>Contact our team for assistance.</p>
+
+                                <a href="tel:03339991018">
+                                    03339991018
+                                </a>
                             </div>
+
                         </div>
 
+                        {/* Location */}
                         <div className="contact-info-item">
+
                             <div className="contact-info-icon">
-                                <MapPin size={22} />
+                                <MapPin size={23} />
                             </div>
+
                             <div>
-                                <h3>Our Location</h3>
+                                <h3>Our Service</h3>
                                 <p>Digital certificate verification platform.</p>
+
                                 <span>Online Service</span>
                             </div>
+
                         </div>
 
                     </div>
 
+                    {/* Trust Note */}
                     <div className="contact-note">
-                        <ShieldCheck size={22} />
+
+                        <div className="contact-note-icon">
+                            <ShieldCheck size={24} />
+                        </div>
+
                         <div>
                             <h3>Your Trust Matters</h3>
+
                             <p>
-                                Proofmark is committed to making
-                                certificate verification accessible
-                                and reliable.
+                                The Net Rider is committed to providing
+                                an accessible and reliable certificate
+                                verification experience.
                             </p>
                         </div>
+
                     </div>
 
                 </section>
 
                 {/* Contact Form */}
-                <section className="contact-form-card">
+                <section
+                    className="contact-form-card"
+                    id="contact-form"
+                >
 
                     <div className="contact-form-heading">
+
                         <div className="contact-form-icon">
                             <MessageSquare size={25} />
                         </div>
+
                         <div>
                             <h2>Send Us a Message</h2>
-                            <p>Fill out the form below.</p>
+                            <p>We'd be happy to hear from you.</p>
                         </div>
+
                     </div>
 
                     {submitted && (
                         <div className="contact-success">
                             <CheckCircle2 size={19} />
+
                             <span>
                                 Demo form submitted successfully.
                                 Messages are not saved to the database yet.
@@ -171,7 +228,10 @@ function Contact() {
                     <form onSubmit={handleSubmit}>
 
                         <div className="contact-field">
-                            <label htmlFor="name">Full Name</label>
+                            <label htmlFor="name">
+                                Full Name
+                            </label>
+
                             <input
                                 type="text"
                                 id="name"
@@ -184,7 +244,10 @@ function Contact() {
                         </div>
 
                         <div className="contact-field">
-                            <label htmlFor="email">Email Address</label>
+                            <label htmlFor="email">
+                                Email Address
+                            </label>
+
                             <input
                                 type="email"
                                 id="email"
@@ -197,7 +260,10 @@ function Contact() {
                         </div>
 
                         <div className="contact-field">
-                            <label htmlFor="subject">Subject</label>
+                            <label htmlFor="subject">
+                                Subject
+                            </label>
+
                             <input
                                 type="text"
                                 id="subject"
@@ -210,7 +276,10 @@ function Contact() {
                         </div>
 
                         <div className="contact-field">
-                            <label htmlFor="message">Your Message</label>
+                            <label htmlFor="message">
+                                Your Message
+                            </label>
+
                             <textarea
                                 id="message"
                                 name="message"
@@ -222,7 +291,10 @@ function Contact() {
                             />
                         </div>
 
-                        <button type="submit" className="contact-submit">
+                        <button
+                            type="submit"
+                            className="contact-submit"
+                        >
                             Send Message
                             <Send size={17} />
                         </button>
@@ -230,8 +302,11 @@ function Contact() {
                     </form>
 
                     <div className="contact-form-security">
-                        <Clock size={15} />
-                        <span>Thank you for getting in touch with Proofmark.</span>
+                        <Clock size={16} />
+
+                        <span>
+                            Thank you for contacting The Net Rider.
+                        </span>
                     </div>
 
                 </section>

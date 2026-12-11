@@ -1,0 +1,120 @@
+
+.setup-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 16px;
+    background: #f2f5f7;
+    font-family: Arial, sans-serif;
+}
+
+.setup-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 38px;
+    background: #fff;
+    border: 1px solid #e0e6ea;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(20, 38, 56, 0.09);
+}
+
+.setup-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: #142638;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.setup-eyebrow {
+    color: #647987;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.setup-card h1 {
+    color: #142638;
+    font-size: 26px;
+    margin: 10px 0;
+}
+
+.setup-card p {
+    color: #71808b;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.setup-card label {
+    display: block;
+    color: #263b4c;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 16px 0 7px;
+}
+
+.setup-card input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #d8e0e5;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.setup-card input:focus {
+    border-color: #647987;
+    box-shadow: 0 0 0 3px rgba(100, 121, 135, 0.12);
+}
+
+.setup-card button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 23px;
+    color: #fff;
+    background: #142638;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.setup-card button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.setup-card .setup-back {
+    margin-top: 10px;
+    color: #142638;
+    background: #edf1f4;
+}
+
+.setup-error,
+.setup-success {
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+.setup-error {
+    color: #a32938;
+    background: #fff0f1;
+}
+
+.setup-success {
+    color: #17683b;
+    background: #eaf8ef;
+}
+
+@media (max-width: 480px) {
+    .setup-card {
+        padding: 25px 20px;
+    }
+}

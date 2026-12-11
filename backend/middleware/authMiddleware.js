@@ -1,35 +1,42 @@
 
-const jwt = require('jsonwebtoken');
+const jwt = require("jsonwebtoken");
+const db = require("../config/db");
 
 const verifyToken = (req, res, next) => {
+    const authHeader = req.headers.authorization;
+
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+        return res.status(401).json({
+            message: "Access denied. Please log in."
+        });
+    }
+
     try {
-        // Get token from Authorization header
-        const authHeader = req.headers.authorization;
+        const token = authHeader.split(" ")[1];
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-        if (!authHeader || !authHeader.startsWith('Bearer ')) {
-            return res.status(401).json({
-                message: 'Access denied. Token is required.'
-            });
-        }
+        db.query(
+            `SELECT admin_id FROM admins
+             WHERE admin_id = ? AND token_version = ? AND setup_completed = 1`,
+            [decoded.adminId, decoded.tokenVersion],
+            (err, results) => {
+                if (err) {
+                    return res.status(500).json({ message: "Database error." });
+                }
 
-        // Extract token
-        const token = authHeader.split(' ')[1];
+                if (results.length === 0) {
+                    return res.status(401).json({
+                        message: "Session expired. Please log in again."
+                    });
+                }
 
-        // Verify JWT token
-        const decoded = jwt.verify(
-            token,
-            process.env.JWT_SECRET
+                req.admin = decoded;
+                next();
+            }
         );
-
-        // Store admin information in request
-        req.admin = decoded;
-
-        // Continue to next middleware or route
-        next();
-
     } catch (error) {
         return res.status(401).json({
-            message: 'Invalid or expired token.'
+            message: "Invalid or expired token."
         });
     }
 };

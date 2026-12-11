@@ -14,6 +14,7 @@ import AdminDashboard from "./Admin/AdminDashboard";
 import AddCertificate from "./Admin/AddCertificate";
 import ManageCertificates from "./Admin/ManageCertificates";
 import EditCertificate from "./Admin/EditCertificate";
+import AdminAccountSettings from "./Admin/AdminAccountSettings";
 
 // Protected Route
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -38,7 +39,7 @@ function App() {
                     element={<VerificationResult />}
                 />
 
-                {/* ADMIN LOGIN */}
+                {/* ADMIN LOGIN + CREATE ACCOUNT */}
                 <Route
                     path="/admin/login"
                     element={<AdminLogin />}
@@ -80,6 +81,16 @@ function App() {
                     element={
                         <ProtectedRoute>
                             <EditCertificate />
+                        </ProtectedRoute>
+                    }
+                />
+
+                {/* ADMIN ACCOUNT SETTINGS */}
+                <Route
+                    path="/admin/account-settings"
+                    element={
+                        <ProtectedRoute>
+                            <AdminAccountSettings />
                         </ProtectedRoute>
                     }
                 />

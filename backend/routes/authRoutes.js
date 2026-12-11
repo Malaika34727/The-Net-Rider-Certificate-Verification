@@ -1,16 +1,17 @@
 
-const express = require('express');
+const express = require("express");
 const router = express.Router();
 
 const {
     registerAdmin,
-    loginAdmin
-} = require('../controllers/authController');
+    loginAdmin,
+    updateAdminAccount
+} = require("../controllers/authController");
 
-// Admin Registration
-router.post('/register', registerAdmin);
+const verifyToken = require("../middleware/authMiddleware");
 
-// Admin Login
-router.post('/login', loginAdmin);
+router.post("/register", registerAdmin);
+router.post("/login", loginAdmin);
+router.put("/update-account", verifyToken, updateAdminAccount);
 
 module.exports = router;

@@ -6,12 +6,14 @@ import {
     LayoutDashboard,
     Award,
     PlusCircle,
-    Users,
     LogOut,
     Menu,
     X,
     ShieldCheck,
-    RefreshCw
+    RefreshCw,
+    Ban,
+    Layers,
+    Settings
 } from "lucide-react";
 
 import api from "../services/api";
@@ -24,15 +26,28 @@ function AdminDashboard() {
     const [loading, setLoading] = useState(true);
     const [errorMessage, setErrorMessage] = useState("");
     const [sidebarOpen, setSidebarOpen] = useState(false);
-
-    // Sorting state
     const [sortOrder, setSortOrder] = useState("newest");
 
-    const admin = JSON.parse(
-        localStorage.getItem("proofmark_admin") || "{}"
-    );
+    // Get admin details from localStorage
+    const getAdminDetails = () => {
+        try {
+            return JSON.parse(
+                localStorage.getItem("proofmark_admin") || "{}"
+            );
+        } catch {
+            return {};
+        }
+    };
 
-    // FETCH CERTIFICATES
+    const admin = getAdminDetails();
+
+    // Admin display name
+    const adminDisplayName =
+        admin.username && !/proofmark/i.test(admin.username)
+            ? admin.username
+            : "Administrator";
+
+    // Fetch certificates
     const fetchCertificates = async () => {
         try {
             setLoading(true);
@@ -40,7 +55,9 @@ function AdminDashboard() {
 
             const response = await api.get("/certificates");
 
-            setCertificates(response.data.certificates || []);
+            setCertificates(
+                response.data.certificates || []
+            );
 
         } catch (error) {
             console.error("Dashboard data error:", error);
@@ -50,6 +67,7 @@ function AdminDashboard() {
                 error.message ||
                 "Unable to load certificates."
             );
+
         } finally {
             setLoading(false);
         }
@@ -59,7 +77,7 @@ function AdminDashboard() {
         fetchCertificates();
     }, []);
 
-    // SORT CERTIFICATES
+    // Sort certificates
     const sortedCertificates = useMemo(() => {
         return [...certificates].sort((a, b) => {
             const dateA = a.created_at
@@ -70,15 +88,13 @@ function AdminDashboard() {
                 ? new Date(b.created_at).getTime()
                 : Number(b.id);
 
-            if (sortOrder === "newest") {
-                return dateB - dateA;
-            }
-
-            return dateA - dateB;
+            return sortOrder === "newest"
+                ? dateB - dateA
+                : dateA - dateB;
         });
     }, [certificates, sortOrder]);
 
-    // STATISTICS
+    // Dashboard statistics
     const totalCertificates = certificates.length;
 
     const activeCertificates = certificates.filter(
@@ -89,7 +105,68 @@ function AdminDashboard() {
         (certificate) => certificate.status === "Revoked"
     ).length;
 
-    // FORMAT DATE
+    const totalCategories = 5;
+
+    // Get certificate holder name
+    const getHolderName = (certificate) => {
+        return (
+            certificate.holder_name ||
+            certificate.student_name ||
+            certificate.employee_name ||
+            "—"
+        );
+    };
+
+    // Get category name
+    const getCategoryName = (category) => {
+        const categories = {
+            student: "Student",
+            employee: "Employee",
+            internship: "Internship",
+            university: "University",
+            seminar: "Seminar"
+        };
+
+        return (
+            categories[category?.toLowerCase()] ||
+            category ||
+            "—"
+        );
+    };
+
+    // Get category-specific certificate detail
+    const getCertificateDetail = (certificate) => {
+        const category = certificate.category?.toLowerCase();
+
+        switch (category) {
+            case "student":
+                return certificate.course_name || "—";
+
+            case "employee":
+                return certificate.designation || "—";
+
+            case "internship":
+                return certificate.internship_role || "—";
+
+            case "university":
+                return certificate.event_name || "—";
+
+            case "seminar":
+                return certificate.seminar_name || "—";
+
+            default:
+                return (
+                    certificate.course_name ||
+                    certificate.designation ||
+                    certificate.internship_role ||
+                    certificate.event_name ||
+                    certificate.seminar_name ||
+                    "—"
+                );
+        }
+    };
+
+    // Format date
     const formatDate = (date) => {
         if (!date) return "—";
 
@@ -106,18 +183,26 @@ function AdminDashboard() {
         });
     };
 
-    // LOGOUT
+    // Navigation helper
+    const navigateTo = (path) => {
+        navigate(path);
+        setSidebarOpen(false);
+    };
+
+    // Logout
     const handleLogout = () => {
         localStorage.removeItem("proofmark_token");
         localStorage.removeItem("proofmark_admin");
 
-        navigate("/admin/login", { replace: true });
+        navigate("/admin/login", {
+            replace: true
+        });
     };
 
     return (
         <div className="dashboard-layout">
 
-            {/* MOBILE OVERLAY */}
+            {/* Mobile Sidebar Overlay */}
             {sidebarOpen && (
                 <div
                     className="sidebar-overlay"
@@ -125,18 +210,19 @@ function AdminDashboard() {
                 />
             )}
 
-            {/* SIDEBAR */}
+            {/* Sidebar */}
             <aside
                 className={`dashboard-sidebar ${
                     sidebarOpen ? "open" : ""
                 }`}
             >
 
+                {/* Brand Logo */}
                 <div className="sidebar-brand">
 
                     <img
                         src="/logo.png"
-                        alt="Proofmark Logo"
+                        alt="The Net Rider Logo"
                         className="sidebar-logo-img"
                     />
 
@@ -150,80 +236,100 @@ function AdminDashboard() {
 
                 </div>
 
-                <p className="sidebar-label">MAIN MENU</p>
+                <p className="sidebar-label">
+                    MAIN MENU
+                </p>
 
+                {/* Navigation */}
                 <nav className="sidebar-nav">
 
+                    {/* Dashboard */}
                     <button
                         className="nav-item active"
-                        onClick={() => {
-                            navigate("/admin/dashboard");
-                            setSidebarOpen(false);
-                        }}
+                        onClick={() =>
+                            navigateTo("/admin/dashboard")
+                        }
                     >
                         <LayoutDashboard size={19} />
                         <span>Dashboard</span>
                     </button>
 
+                    {/* Manage Certificates */}
                     <button
                         className="nav-item"
-                        onClick={() => {
-                            navigate("/admin/manage-certificates");
-                            setSidebarOpen(false);
-                        }}
+                        onClick={() =>
+                            navigateTo("/admin/manage-certificates")
+                        }
                     >
                         <Award size={19} />
                         <span>Manage Certificates</span>
                     </button>
 
+                    {/* Add Certificate */}
                     <button
                         className="nav-item"
-                        onClick={() => {
-                            navigate("/admin/add-certificate");
-                            setSidebarOpen(false);
-                        }}
+                        onClick={() =>
+                            navigateTo("/admin/add-certificate")
+                        }
                     >
                         <PlusCircle size={19} />
                         <span>Add Certificate</span>
                     </button>
 
+                    {/* Account Settings */}
+                    <button
+                        className="nav-item"
+                        onClick={() =>
+                            navigateTo("/admin/account-settings")
+                        }
+                    >
+                        <Settings size={19} />
+                        <span>Account Settings</span>
+                    </button>
+
                 </nav>
 
-                {/* SIDEBAR BOTTOM */}
+                {/* Sidebar Bottom */}
                 <div className="sidebar-bottom">
 
+                    {/* Admin Profile */}
                     <div className="admin-profile">
 
                         <div className="profile-avatar">
-                            {admin.username?.charAt(0)?.toUpperCase() || "A"}
+                            {adminDisplayName
+                                .charAt(0)
+                                .toUpperCase()}
                         </div>
 
                         <div className="profile-info">
                             <strong>
-                                {admin.username || "Administrator"}
+                                {adminDisplayName}
                             </strong>
 
-                            <span>Super Admin</span>
+                            <span>
+                                Super Admin
+                            </span>
                         </div>
 
                     </div>
 
+                    {/* Logout */}
                     <button
                         className="logout-button"
                         onClick={handleLogout}
                     >
                         <LogOut size={18} />
-                        Logout
+                        <span>Logout</span>
                     </button>
 
                 </div>
 
             </aside>
 
-            {/* MAIN CONTENT */}
+            {/* Main Area */}
             <main className="dashboard-main">
 
-                {/* HEADER */}
+                {/* Header */}
                 <header className="dashboard-header">
 
                     <button
@@ -234,119 +340,172 @@ function AdminDashboard() {
                         <Menu size={24} />
                     </button>
 
-                    <div>
-                        <h1>Dashboard</h1>
+                    <div className="header-title">
+
+                        <h1>
+                            Dashboard
+                        </h1>
 
                         <p>
-                            Welcome back to your administration panel.
+                            Manage your certificate verification system.
                         </p>
+
                     </div>
 
                     <div className="header-security">
-                        <ShieldCheck size={19} />
-                        <span>Secure Admin Panel</span>
+                        <ShieldCheck size={18} />
+
+                        <span>
+                            Secure Admin Panel
+                        </span>
                     </div>
 
                 </header>
 
-                {/* DASHBOARD CONTENT */}
+                {/* Dashboard Content */}
                 <section className="dashboard-content">
 
-                    {/* WELCOME BANNER */}
+                    {/* Welcome Banner */}
                     <div className="welcome-banner">
 
                         <div className="welcome-text">
 
                             <span className="welcome-tag">
-                                PROOFMARK ADMINISTRATION
+                                THE NET RIDER | ADMINISTRATION
                             </span>
 
                             <h2>
-                                Welcome back, {admin.username || "Admin"}!
+                                Welcome to The Net Rider Admin Panel!
                             </h2>
 
                             <p>
                                 Manage, monitor and verify certificate records
-                                from one secure dashboard.
+                                from your secure administration dashboard.
                             </p>
 
                         </div>
 
                         <div className="welcome-icon">
-                            <Award size={62} />
+                            <Award size={68} />
                         </div>
 
                     </div>
 
-                    {/* STATISTICS */}
+                    {/* Statistics */}
                     <div className="stats-grid">
 
-                        {/* TOTAL */}
+                        {/* Total Certificates */}
                         <div className="stat-card">
 
-                            <div className="stat-icon blue">
-                                <Award size={27} />
+                            <div className="stat-icon navy">
+                                <Award size={26} />
                             </div>
 
                             <div className="stat-info">
-                                <span>Total Certificates</span>
+
+                                <span>
+                                    Total Certificates
+                                </span>
 
                                 <h3>
                                     {loading ? "..." : totalCertificates}
                                 </h3>
 
-                                <p>All registered certificates</p>
+                                <p>
+                                    All registered certificates
+                                </p>
+
                             </div>
 
                         </div>
 
-                        {/* ACTIVE */}
+                        {/* Active Certificates */}
                         <div className="stat-card">
 
-                            <div className="stat-icon gold">
-                                <ShieldCheck size={27} />
+                            <div className="stat-icon steel">
+                                <ShieldCheck size={26} />
                             </div>
 
                             <div className="stat-info">
-                                <span>Active Certificates</span>
+
+                                <span>
+                                    Active Certificates
+                                </span>
 
                                 <h3>
                                     {loading ? "..." : activeCertificates}
                                 </h3>
 
-                                <p>Currently valid records</p>
+                                <p>
+                                    Certificates marked active
+                                </p>
+
                             </div>
 
                         </div>
 
-                        {/* REVOKED */}
+                        {/* Revoked Certificates */}
                         <div className="stat-card">
 
                             <div className="stat-icon red">
-                                <Users size={27} />
+                                <Ban size={26} />
                             </div>
 
                             <div className="stat-info">
-                                <span>Revoked Certificates</span>
+
+                                <span>
+                                    Revoked Certificates
+                                </span>
 
                                 <h3>
                                     {loading ? "..." : revokedCertificates}
                                 </h3>
 
-                                <p>Revoked certificate records</p>
+                                <p>
+                                    Certificates marked revoked
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        {/* Certificate Categories */}
+                        <div className="stat-card">
+
+                            <div className="stat-icon silver">
+                                <Layers size={26} />
+                            </div>
+
+                            <div className="stat-info">
+
+                                <span>
+                                    Certificate Categories
+                                </span>
+
+                                <h3>
+                                    {totalCategories}
+                                </h3>
+
+                                <p>
+                                    Available certificate types
+                                </p>
+
                             </div>
 
                         </div>
 
                     </div>
 
-                    {/* RECENT CERTIFICATES */}
+                    {/* Recent Certificates */}
                     <div className="dashboard-section">
 
+                        {/* Panel Header */}
                         <div className="panel-header">
 
                             <div>
-                                <h3>Recent Certificates</h3>
+                                <h3>
+                                    Recent Certificates
+                                </h3>
 
                                 <p>
                                     Latest certificate records from your database
@@ -355,7 +514,7 @@ function AdminDashboard() {
 
                             <div className="panel-actions">
 
-                                {/* SORTING DROPDOWN */}
+                                {/* Sort */}
                                 <select
                                     className="certificate-sort"
                                     value={sortOrder}
@@ -371,31 +530,40 @@ function AdminDashboard() {
                                     <option value="oldest">
                                         Oldest to Newest
                                     </option>
+
                                 </select>
 
+                                {/* View All */}
                                 <button
                                     className="panel-action"
                                     onClick={() =>
-                                        navigate("/admin/manage-certificates")
+                                        navigateTo("/admin/manage-certificates")
                                     }
                                 >
                                     View All
                                 </button>
 
+                                {/* Refresh */}
                                 <button
                                     className="dashboard-refresh"
                                     onClick={fetchCertificates}
                                     disabled={loading}
                                     title="Refresh certificates"
+                                    aria-label="Refresh certificates"
                                 >
-                                    <RefreshCw size={17} />
+                                    <RefreshCw
+                                        size={17}
+                                        className={
+                                            loading ? "refreshing" : ""
+                                        }
+                                    />
                                 </button>
 
                             </div>
 
                         </div>
 
-                        {/* TABLE */}
+                        {/* Certificates Table */}
                         <div className="table-container">
 
                             <table className="recent-table">
@@ -403,8 +571,9 @@ function AdminDashboard() {
                                 <thead>
                                     <tr>
                                         <th>Certificate ID</th>
-                                        <th>Student Name</th>
-                                        <th>Course</th>
+                                        <th>Holder Name</th>
+                                        <th>Category</th>
+                                        <th>Certificate Detail</th>
                                         <th>Issue Date</th>
                                         <th>Status</th>
                                     </tr>
@@ -416,7 +585,7 @@ function AdminDashboard() {
 
                                         <tr>
                                             <td
-                                                colSpan="5"
+                                                colSpan="6"
                                                 className="empty-message"
                                             >
                                                 {errorMessage}
@@ -427,7 +596,7 @@ function AdminDashboard() {
 
                                         <tr>
                                             <td
-                                                colSpan="5"
+                                                colSpan="6"
                                                 className="empty-message"
                                             >
                                                 Loading certificates...
@@ -438,7 +607,7 @@ function AdminDashboard() {
 
                                         <tr>
                                             <td
-                                                colSpan="5"
+                                                colSpan="6"
                                                 className="empty-message"
                                             >
                                                 No certificates found.
@@ -458,15 +627,27 @@ function AdminDashboard() {
                                                     </td>
 
                                                     <td>
-                                                        {certificate.student_name}
+                                                        {getHolderName(certificate)}
                                                     </td>
 
                                                     <td>
-                                                        {certificate.course_name}
+                                                        <span className="category-label">
+                                                            {getCategoryName(
+                                                                certificate.category
+                                                            )}
+                                                        </span>
                                                     </td>
 
                                                     <td>
-                                                        {formatDate(certificate.issue_date)}
+                                                        {getCertificateDetail(
+                                                            certificate
+                                                        )}
+                                                    </td>
+
+                                                    <td>
+                                                        {formatDate(
+                                                            certificate.issue_date
+                                                        )}
                                                     </td>
 
                                                     <td>
@@ -475,7 +656,7 @@ function AdminDashboard() {
                                                                 certificate.status?.toLowerCase()
                                                             }`}
                                                         >
-                                                            {certificate.status}
+                                                            {certificate.status || "Unknown"}
                                                         </span>
                                                     </td>
 
@@ -491,10 +672,12 @@ function AdminDashboard() {
 
                         </div>
 
-                        {/* TABLE FOOTER */}
+                        {/* Table Footer */}
                         {!loading && !errorMessage && (
                             <div className="table-footer">
-                                Showing {Math.min(sortedCertificates.length, 6)} of{" "}
+                                Showing{" "}
+                                {Math.min(sortedCertificates.length, 6)}
+                                {" "}of{" "}
                                 {sortedCertificates.length} certificates
                             </div>
                         )}

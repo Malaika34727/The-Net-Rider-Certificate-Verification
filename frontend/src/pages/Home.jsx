@@ -14,43 +14,20 @@ import {
 } from "lucide-react";
 
 import "./Home.css";
+import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 function Home() {
     return (
         <div className="home-page">
 
-            {/* NAVBAR */}
-            <header className="home-navbar">
-                <div className="home-nav-container">
-
-                    <Link to="/" className="home-brand">
-                        <img src="/logo.png" alt="Proofmark Logo" />
-                        <div className="brand-text">
-                            <h2>Proofmark</h2>
-                            <span>TRUSTED CERTIFICATE VERIFICATION</span>
-                        </div>
-                    </Link>
-
-                    <nav className="home-nav-links">
-                        <Link to="/" className="active-link">Home</Link>
-                        <Link to="/about">About Us</Link>
-                        <Link to="/contact">Contact</Link>
-                    </nav>
-
-                    <Link to="/verify" className="nav-verify-btn">
-                        <Search size={17} />
-                        Verify Certificate
-                    </Link>
-
-                </div>
-            </header>
-
+            <Navbar />
 
             {/* HERO SECTION */}
             <section className="home-hero">
                 <div className="hero-background-circle circle-one"></div>
                 <div className="hero-background-circle circle-two"></div>
+                <div className="hero-background-grid"></div>
 
                 <div className="hero-container">
 
@@ -68,7 +45,7 @@ function Home() {
 
                         <p className="hero-description">
                             Verify academic and professional certificates
-                            with confidence. Proofmark makes certificate
+                            with confidence. The Net Rider makes certificate
                             verification simple, secure and reliable.
                         </p>
 
@@ -80,7 +57,7 @@ function Home() {
                             </Link>
 
                             <Link to="/about" className="hero-secondary-btn">
-                                Discover Proofmark
+                                Discover The Net Rider
                             </Link>
                         </div>
 
@@ -93,17 +70,17 @@ function Home() {
 
                     </div>
 
-
                     {/* HERO VISUAL */}
                     <div className="hero-visual">
 
                         <div className="visual-glow"></div>
+                        <div className="visual-ring"></div>
 
                         <div className="certificate-card">
 
                             <div className="certificate-top">
                                 <div className="certificate-logo">
-                                    <Award size={27} />
+                                    <img src="/logo.png" alt="The Net Rider Logo" />
                                 </div>
 
                                 <span className="certificate-label">
@@ -136,7 +113,7 @@ function Home() {
                             <div className="certificate-bottom">
                                 <div>
                                     <span>ISSUED BY</span>
-                                    <strong>Proofmark</strong>
+                                    <strong>The Net Rider</strong>
                                 </div>
 
                                 <div className="certificate-seal">
@@ -151,7 +128,6 @@ function Home() {
                             </div>
 
                         </div>
-
 
                         <div className="floating-verified">
                             <div className="floating-check">
@@ -172,7 +148,6 @@ function Home() {
 
                 </div>
             </section>
-
 
             {/* TRUST STRIP */}
             <section className="trust-strip">
@@ -201,12 +176,13 @@ function Home() {
                 </div>
             </section>
 
-
             {/* ABOUT SECTION */}
             <section className="home-about section-padding">
 
                 <div className="section-heading">
-                    <span className="section-eyebrow">ABOUT PROOFMARK</span>
+                    <span className="section-eyebrow">
+                        ABOUT THE NET RIDER
+                    </span>
 
                     <h2>
                         Confidence in Every
@@ -214,7 +190,7 @@ function Home() {
                     </h2>
 
                     <p>
-                        Proofmark provides a simple way to check the
+                        The Net Rider provides a simple way to check the
                         authenticity of certificates through a secure
                         online verification process.
                     </p>
@@ -266,12 +242,13 @@ function Home() {
 
             </section>
 
-
             {/* HOW IT WORKS */}
             <section className="how-it-works section-padding">
 
                 <div className="section-heading">
-                    <span className="section-eyebrow">SIMPLE PROCESS</span>
+                    <span className="section-eyebrow">
+                        SIMPLE PROCESS
+                    </span>
 
                     <h2>
                         How Certificate
@@ -333,7 +310,6 @@ function Home() {
 
             </section>
 
-
             {/* CTA SECTION */}
             <section className="home-cta-section">
 
@@ -355,7 +331,7 @@ function Home() {
 
                     <p>
                         Check your certificate authenticity through
-                        Proofmark's online verification system.
+                        The Net Rider's online verification system.
                     </p>
 
                     <Link to="/verify" className="cta-button">
@@ -366,8 +342,8 @@ function Home() {
 
             </section>
 
+            <Footer />
 
-           <Footer />
         </div>
     );
 }

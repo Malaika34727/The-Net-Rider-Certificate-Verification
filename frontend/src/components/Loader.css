@@ -1,0 +1,290 @@
+
+/* =========================================
+   THE NET RIDER - PREMIUM LOADER
+========================================= */
+
+.nr-loader-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #142638;
+}
+
+/* Background Glow */
+
+.nr-loader-glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: rgba(100, 121, 135, 0.22);
+    filter: blur(100px);
+    animation: loaderGlow 4s ease-in-out infinite alternate;
+}
+
+/* Content */
+
+.nr-loader-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    animation: loaderAppear 0.7s ease both;
+}
+
+/* Logo Wrapper */
+
+.nr-loader-logo-wrapper {
+    width: 115px;
+    height: 115px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+}
+
+/* Rotating Ring */
+
+.nr-loader-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(184, 197, 204, 0.12);
+    border-top-color: #ffffff;
+    border-right-color: #647987;
+    animation: loaderRotate 2s linear infinite;
+    box-shadow: 0 0 20px rgba(184, 197, 204, 0.12);
+}
+
+/* Logo */
+
+.nr-loader-logo {
+    width: 82px;
+    height: 82px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(184, 197, 204, 0.3);
+    box-shadow: 0 0 30px rgba(184, 197, 204, 0.12);
+    animation: loaderPulse 2.5s ease-in-out infinite;
+}
+
+.nr-loader-logo img {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+}
+
+/* Brand Name */
+
+.nr-loader-content h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 850;
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px rgba(184, 197, 204, 0.25);
+}
+
+/* Brand Line */
+
+.nr-loader-brand-line {
+    width: 65px;
+    height: 2px;
+    margin: 15px 0 18px;
+    border-radius: 5px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff,
+        #647987,
+        transparent
+    );
+    animation: loaderLine 2s ease-in-out infinite;
+}
+
+/* Loading Text */
+
+.nr-loader-content > p {
+    color: #b8c5cc;
+    font-size: 14px;
+    letter-spacing: 0.4px;
+    margin: 0 0 25px;
+}
+
+/* Progress Bar */
+
+.nr-loader-progress {
+    width: 190px;
+    height: 3px;
+    background: rgba(184, 197, 204, 0.15);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.nr-loader-progress span {
+    display: block;
+    width: 45%;
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        #647987,
+        #ffffff,
+        #647987
+    );
+    animation: loaderProgress 1.5s ease-in-out infinite;
+}
+
+/* Dots */
+
+.nr-loader-dots {
+    display: flex;
+    gap: 8px;
+    margin: 22px 0 20px;
+}
+
+.nr-loader-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #b8c5cc;
+    animation: loaderDots 1.2s ease-in-out infinite;
+}
+
+.nr-loader-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.nr-loader-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* Bottom Text */
+
+.nr-loader-content small {
+    color: #647987;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* Animations */
+
+@keyframes loaderRotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes loaderPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(184, 197, 204, 0.1);
+    }
+
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 35px rgba(184, 197, 204, 0.25);
+    }
+}
+
+@keyframes loaderGlow {
+    from {
+        transform: scale(0.85);
+        opacity: 0.5;
+    }
+
+    to {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+@keyframes loaderProgress {
+    0% {
+        transform: translateX(-110%);
+    }
+
+    100% {
+        transform: translateX(240%);
+    }
+}
+
+@keyframes loaderDots {
+    0%, 60%, 100% {
+        opacity: 0.35;
+        transform: translateY(0);
+    }
+
+    30% {
+        opacity: 1;
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes loaderLine {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scaleX(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scaleX(1.2);
+    }
+}
+
+@keyframes loaderAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .nr-loader-logo-wrapper {
+        width: 100px;
+        height: 100px;
+    }
+
+    .nr-loader-logo {
+        width: 72px;
+        height: 72px;
+    }
+
+    .nr-loader-content h3 {
+        font-size: 20px;
+    }
+
+    .nr-loader-content > p {
+        font-size: 12px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .nr-loader-overlay *,
+    .nr-loader-overlay *::before,
+    .nr-loader-overlay *::after {
+        animation: none !important;
+    }
+}

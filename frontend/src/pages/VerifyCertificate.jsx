@@ -1,53 +1,113 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ShieldCheck, Search, ArrowLeft, LockKeyhole } from "lucide-react";
-import api from "../services/api";
+import {
+    ShieldCheck,
+    Search,
+    ArrowLeft,
+    LockKeyhole,
+    CheckCircle2,
+    AlertCircle,
+    Phone,
+    Mail,
+    RefreshCw,
+    ArrowRight,
+    Headset
+} from "lucide-react";
+
 import "./VerifyCertificate.css";
+import api from "../services/api";
+import Loader from "../components/Loader";
+import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
+const certificateCategories = [
+    { value: "student", label: "Student Certificate", prefix: "TNRC" },
+    { value: "employee", label: "Employee Certificate", prefix: "TNRE" },
+    { value: "internship", label: "Internship Certificate", prefix: "TNRI" },
+    { value: "university", label: "University Student Certificate", prefix: "TNRU" },
+    { value: "seminar", label: "Institute Seminar Certificate", prefix: "TNRS" }
+];
+
 function VerifyCertificate() {
+    const navigate = useNavigate();
+
+    const [category, setCategory] = useState("");
     const [certificateId, setCertificateId] = useState("");
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
-
-    const navigate = useNavigate();
+    const [notFound, setNotFound] = useState(false);
 
     const handleVerify = async (e) => {
         e.preventDefault();
 
-        const enteredId = certificateId.trim();
-
-        if (!enteredId) {
-            setError("Please enter your Certificate ID.");
+        if (!category) {
+            setError("Please select your certificate category.");
             return;
         }
 
-        try {
-            setLoading(true);
-            setError("");
+        if (!certificateId.trim()) {
+            setError("Please enter your certificate ID.");
+            return;
+        }
 
-            const response = await api.get(
-                `/certificates/verify/${encodeURIComponent(enteredId)}`
+        const selectedCategory = certificateCategories.find(
+            (item) => item.value === category
+        );
+
+        const formattedId = certificateId.trim().toUpperCase();
+
+        if (!formattedId.startsWith(`${selectedCategory.prefix}-`)) {
+            setError(
+                `The selected category requires a certificate ID starting with ${selectedCategory.prefix}-.`
             );
+            return;
+        }
+
+        setLoading(true);
+        setError("");
+        setNotFound(false);
+
+        try {
+            // Keep the loader visible for at least 900ms.
+            const requestPromise = api
+                .get(
+                    `/certificates/verify/${encodeURIComponent(formattedId)}`
+                )
+                .then((response) => ({ response }))
+                .catch((error) => ({ error }));
+
+            await new Promise((resolve) => setTimeout(resolve, 900));
+
+            const outcome = await requestPromise;
+
+            if (outcome.error) {
+                throw outcome.error;
+            }
 
             navigate("/verification-result", {
-                state: { result: response.data }
+                state: { result: outcome.response.data }
             });
-
         } catch (err) {
-            if (err.response) {
+            const status = err.response?.status;
+            const serverMessage =
+                err.response?.data?.message ||
+                err.response?.data?.error ||
+                "";
+
+            const isCertificateNotFound =
+                status === 404 ||
+                /certificate.*not found|not found/i.test(serverMessage);
+
+            if (isCertificateNotFound) {
+                setNotFound(true);
+            } else if (err.response) {
                 navigate("/verification-result", {
-                    state: {
-                        result: err.response.data || {
-                            valid: false,
-                            message: "Certificate not found."
-                        }
-                    }
+                    state: { result: err.response.data }
                 });
             } else {
                 setError(
-                    "Unable to connect to the server. Please make sure the backend is running."
+                    "Unable to connect to the server. Please check your connection and try again."
                 );
             }
         } finally {
@@ -55,129 +115,287 @@ function VerifyCertificate() {
         }
     };
 
+    const handleTryAgain = () => {
+        setNotFound(false);
+        setCertificateId("");
+        setError("");
+    };
+
     return (
         <div className="verify-page">
 
-            <header className="verify-header">
-                <Link to="/" className="verify-logo">
-                    <img src="/logo.png" alt="Proofmark Logo" />
-                    <span>PROOFMARK</span>
-                </Link>
+            {loading && (
+                <Loader text="Verifying your certificate..." />
+            )}
 
-                <Link to="/" className="verify-home-link">
-                    <ArrowLeft size={17} />
-                    Back to Home
-                </Link>
-            </header>
+            <Navbar />
 
             <main className="verify-main">
+                <div className="verify-content">
 
-                <div className="verify-breadcrumb">
-                    <Link to="/">Home</Link>
-                    <span>/</span>
-                    <span>Verify Certificate</span>
-                </div>
+                    {notFound ? (
+                        <section className="verify-not-found">
 
-                <section className="verify-content">
+                            <div className="not-found-decoration not-found-decoration-one" />
+                            <div className="not-found-decoration not-found-decoration-two" />
 
-                    <div className="verify-icon">
-                        <ShieldCheck size={38} strokeWidth={1.7} />
-                    </div>
+                            <div className="not-found-icon">
+                                <AlertCircle size={43} strokeWidth={1.7} />
+                            </div>
 
-                    <span className="verify-eyebrow">
-                        TRUSTED CERTIFICATE VERIFICATION
-                    </span>
+                            <span className="not-found-eyebrow">
+                                VERIFICATION UNSUCCESSFUL
+                            </span>
 
-                    <h1>
-                        Verify Your <span>Certificate</span>
-                    </h1>
+                            <h1>
+                                Certificate <span>Not Found</span>
+                            </h1>
 
-                    <p className="verify-description">
-                        Confirm the authenticity of your certificate
-                        through our secure verification system.
-                    </p>
-
-                    <form className="verify-form" onSubmit={handleVerify}>
-
-                        <label htmlFor="certificateId">
-                            Certificate ID
-                        </label>
-
-                        <div className="verify-input-wrapper">
-                            <Search size={19} />
-
-                            <input
-                                type="text"
-                                id="certificateId"
-                                placeholder="e.g. PM-2026-001"
-                                value={certificateId}
-                                onChange={(e) => {
-                                    setCertificateId(e.target.value);
-                                    setError("");
-                                }}
-                            />
-                        </div>
-
-                        {error && (
-                            <p className="verify-error">
-                                {error}
+                            <p className="not-found-description">
+                                We couldn't find a certificate matching the ID
+                                you entered. The certificate ID may be incorrect
+                                or the record may not be available in our
+                                verification system.
                             </p>
-                        )}
 
-                        <button
-                            type="submit"
-                            className="verify-submit"
-                            disabled={loading}
-                        >
-                            {loading ? (
-                                "Verifying..."
-                            ) : (
-                                <>
-                                    Verify Certificate
-                                    <Search size={18} />
-                                </>
-                            )}
-                        </button>
+                            <div className="not-found-id">
+                                <span>Selected Category</span>
+                                <strong>
+                                    {certificateCategories.find(
+                                        (item) => item.value === category
+                                    )?.label}
+                                </strong>
 
-                    </form>
+                                <span>Entered Certificate ID</span>
+                                <strong>{certificateId.trim().toUpperCase()}</strong>
+                            </div>
 
-                    <div className="verify-security">
-                        <LockKeyhole size={16} />
-                        <span>
-                            Secure verification powered by Proofmark
-                        </span>
-                    </div>
+                            <div className="not-found-help">
+                                <div className="not-found-help-icon">
+                                    <Headset size={22} />
+                                </div>
 
-                </section>
+                                <div>
+                                    <h2>Need Help?</h2>
+                                    <p>
+                                        Please double-check your certificate ID.
+                                        If you still need assistance, contact
+                                        The Net Rider support team.
+                                    </p>
+                                </div>
+                            </div>
 
-                <section className="verify-info">
+                            <div className="not-found-contact">
 
-                    <div className="verify-info-item">
-                        <ShieldCheck size={22} />
-                        <div>
-                            <h3>Authentic Verification</h3>
-                            <p>Check certificate authenticity.</p>
-                        </div>
-                    </div>
+                                <a href="tel:03339991018">
+                                    <span className="not-found-contact-icon">
+                                        <Phone size={18} />
+                                    </span>
+                                    <span>
+                                        <small>Call Us</small>
+                                        <strong>03339991018</strong>
+                                    </span>
+                                </a>
 
-                    <div className="verify-info-item">
-                        <LockKeyhole size={22} />
-                        <div>
-                            <h3>Secure System</h3>
-                            <p>Your verification is securely processed.</p>
-                        </div>
-                    </div>
+                                <a href="mailto:thenetrider295@gmail.com">
+                                    <span className="not-found-contact-icon">
+                                        <Mail size={18} />
+                                    </span>
+                                    <span>
+                                        <small>Email Us</small>
+                                        <strong>thenetrider295@gmail.com</strong>
+                                    </span>
+                                </a>
 
-                    <div className="verify-info-item">
-                        <Search size={22} />
-                        <div>
-                            <h3>Quick Results</h3>
-                            <p>Get certificate details instantly.</p>
-                        </div>
-                    </div>
+                            </div>
 
-                </section>
+                            <div className="not-found-actions">
+                                <button
+                                    type="button"
+                                    className="verify-try-again-btn"
+                                    onClick={handleTryAgain}
+                                >
+                                    <RefreshCw size={17} />
+                                    Try Again
+                                </button>
 
+                                <a
+                                    href="https://thenetrider.com/contact/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="verify-contact-btn"
+                                >
+                                    Contact Us
+                                    <ArrowRight size={17} />
+                                </a>
+                            </div>
+
+                            <Link to="/" className="not-found-home-link">
+                                <ArrowLeft size={16} />
+                                Back to Home
+                            </Link>
+
+                        </section>
+                    ) : (
+                        <>
+                            <Link to="/" className="verify-back-link">
+                                <ArrowLeft size={17} />
+                                Back to Home
+                            </Link>
+
+                            <div className="verify-heading">
+
+                                <div className="verify-heading-icon">
+                                    <ShieldCheck size={35} />
+                                    <span className="verify-icon-glow" />
+                                </div>
+
+                                <span className="verify-eyebrow">
+                                    THE NET RIDER · CERTIFICATE AUTHENTICATION
+                                </span>
+
+                                <h1>
+                                    Verify Your
+                                    <span> Certificate.</span>
+                                </h1>
+
+                                <p>
+                                    Enter your certificate category and
+                                    certificate ID below to check its
+                                    authenticity through The Net Rider's
+                                    official verification system.
+                                </p>
+
+                            </div>
+
+                            <div className="verify-card">
+
+                                <div className="verify-card-top">
+                                    <div className="verify-card-icon">
+                                        <Search size={24} />
+                                    </div>
+
+                                    <div>
+                                        <h2>Certificate Verification</h2>
+                                        <p>
+                                            Select category and enter your unique ID
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <form onSubmit={handleVerify}>
+
+                                    <label htmlFor="certificateCategory">
+                                        Certificate Category
+                                    </label>
+
+                                    <div className="verify-select-wrapper">
+                                        <select
+                                            id="certificateCategory"
+                                            value={category}
+                                            onChange={(e) => {
+                                                setCategory(e.target.value);
+                                                setError("");
+                                            }}
+                                            disabled={loading}
+                                            required
+                                        >
+                                            <option value="">
+                                                Select Certificate Category
+                                            </option>
+
+                                            {certificateCategories.map((item) => (
+                                                <option
+                                                    key={item.value}
+                                                    value={item.value}
+                                                >
+                                                    {item.label}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </div>
+
+                                    <label htmlFor="certificateId">
+                                        Certificate ID
+                                    </label>
+
+                                    <div className="verify-input-wrapper">
+                                        <input
+                                            type="text"
+                                            id="certificateId"
+                                            placeholder={
+                                                category
+                                                    ? `e.g. ${certificateCategories.find(
+                                                        (item) => item.value === category
+                                                    )?.prefix}-2026-0001`
+                                                    : "Select category first"
+                                            }
+                                            value={certificateId}
+                                            onChange={(e) => {
+                                                setCertificateId(e.target.value);
+                                                setError("");
+                                            }}
+                                            disabled={loading || !category}
+                                            autoComplete="off"
+                                            aria-describedby={
+                                                error ? "verify-error" : undefined
+                                            }
+                                        />
+                                    </div>
+
+                                    {error && (
+                                        <div
+                                            className="verify-error"
+                                            id="verify-error"
+                                            role="alert"
+                                        >
+                                            <AlertCircle size={16} />
+                                            <span>{error}</span>
+                                        </div>
+                                    )}
+
+                                    <button
+                                        type="submit"
+                                        className="verify-submit-btn"
+                                        disabled={loading}
+                                    >
+                                        <Search size={18} />
+                                        {loading
+                                            ? "Verifying..."
+                                            : "Verify Certificate"}
+                                    </button>
+
+                                </form>
+
+                                <div className="verify-security-note">
+                                    <LockKeyhole size={16} />
+                                    <span>
+                                        Your verification request is securely processed.
+                                    </span>
+                                </div>
+
+                            </div>
+
+                            <div className="verify-info">
+
+                                <div className="verify-info-icon">
+                                    <CheckCircle2 size={22} />
+                                </div>
+
+                                <div>
+                                    <h3>Quick and Reliable Verification</h3>
+                                    <p>
+                                        The Net Rider checks your certificate
+                                        against available official records
+                                        to provide its verification status.
+                                    </p>
+                                </div>
+
+                            </div>
+                        </>
+                    )}
+
+                </div>
             </main>
 
             <Footer />

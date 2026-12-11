@@ -18,6 +18,98 @@ import {
 import api from "../services/api";
 import "./EditCertificate.css";
 
+const categoryFields = {
+    student: [
+        { name: "student_name", label: "Student Name", required: true },
+        { name: "course_name", label: "Course Name", required: true }
+    ],
+    employee: [
+        { name: "employee_name", label: "Employee Name", required: true },
+        { name: "designation", label: "Designation", required: true },
+        { name: "department", label: "Department" }
+    ],
+    internship: [
+        { name: "intern_name", label: "Intern Name", required: true },
+        { name: "internship_role", label: "Internship Role", required: true },
+        { name: "internship_duration", label: "Internship Duration" },
+        { name: "start_date", label: "Start Date", type: "date" },
+        { name: "end_date", label: "End Date", type: "date" }
+    ],
+    university: [
+        { name: "university_student_name", label: "Student Name", required: true },
+        { name: "university_name", label: "University Name", required: true },
+        { name: "degree_program", label: "Degree Program", required: true },
+        { name: "event_name", label: "Event Name" }
+    ],
+    seminar: [
+        { name: "participant_name", label: "Participant Name", required: true },
+        { name: "seminar_name", label: "Seminar Name", required: true },
+        { name: "seminar_date", label: "Seminar Date", type: "date" }
+    ]
+};
+
+const categoryLabels = {
+    student: "Student Certificate",
+    employee: "Employee Certificate",
+    internship: "Internship Certificate",
+    university: "University Student Certificate",
+    seminar: "Seminar Certificate"
+};
+
+const emptyForm = {
+    certificate_id: "",
+    category: "student",
+    holder_name: "",
+    student_name: "",
+    course_name: "",
+    employee_name: "",
+    designation: "",
+    department: "",
+    intern_name: "",
+    internship_role: "",
+    internship_duration: "",
+    start_date: "",
+    end_date: "",
+    university_student_name: "",
+    university_name: "",
+    degree_program: "",
+    event_name: "",
+    participant_name: "",
+    seminar_name: "",
+    seminar_date: "",
+    issue_date: "",
+    expiry_date: "",
+    status: "Active"
+};
+
+function formatInputDate(date) {
+    if (!date) return "";
+
+    const value = String(date);
+
+    if (/^\d{4}-\d{2}-\d{2}/.test(value)) {
+        return value.slice(0, 10);
+    }
+
+    const parsed = new Date(date);
+
+    return Number.isNaN(parsed.getTime())
+        ? ""
+        : parsed.toISOString().slice(0, 10);
+}
+
+function getHolderName(data) {
+    return (
+        data.holder_name ||
+        data.student_name ||
+        data.employee_name ||
+        data.intern_name ||
+        data.university_student_name ||
+        data.participant_name ||
+        ""
+    );
+}
+
 function EditCertificate() {
     const navigate = useNavigate();
     const { id } = useParams();
@@ -28,38 +120,26 @@ function EditCertificate() {
     const [successMessage, setSuccessMessage] = useState("");
     const [sidebarOpen, setSidebarOpen] = useState(false);
 
-    const [formData, setFormData] = useState({
-        certificate_id: "",
-        student_name: "",
-        course_name: "",
-        issue_date: "",
-        expiry_date: "",
-        status: "Active"
+    const [formData, setFormData] = useState(emptyForm);
+
+    const [admin] = useState(() => {
+        try {
+            return JSON.parse(
+                localStorage.getItem("proofmark_admin") || "{}"
+            );
+        } catch {
+            return {};
+        }
     });
 
-    const admin = JSON.parse(
-        localStorage.getItem("proofmark_admin") || "{}"
-    );
+    const adminName =
+        admin.username?.toLowerCase().includes("proofmark")
+            ? "Administrator"
+            : admin.username || "Administrator";
 
-    // Convert database date into YYYY-MM-DD for date inputs
-    const formatInputDate = (date) => {
-        if (!date) return "";
-
-        if (typeof date === "string") {
-            return date.slice(0, 10);
-        }
-
-        const parsedDate = new Date(date);
-
-        if (Number.isNaN(parsedDate.getTime())) {
-            return "";
-        }
-
-        return parsedDate.toISOString().slice(0, 10);
-    };
-
-    // Fetch existing certificate
     useEffect(() => {
+        let active = true;
+
         const fetchCertificate = async () => {
             try {
                 setLoading(true);
@@ -73,35 +153,56 @@ function EditCertificate() {
                     response.data;
 
                 if (!certificate || !certificate.id) {
-                    setErrorMessage("Certificate record not found.");
-                    return;
+                    throw new Error("Certificate record not found.");
                 }
 
-                setFormData({
-                    certificate_id: certificate.certificate_id || "",
-                    student_name: certificate.student_name || "",
-                    course_name: certificate.course_name || "",
+                const category = String(
+                    certificate.category || "student"
+                ).toLowerCase();
+
+                if (!categoryFields[category]) {
+                    throw new Error("Unsupported certificate category.");
+                }
+
+                const loadedData = {
+                    ...emptyForm,
+                    ...certificate,
+                    category,
+                    holder_name: getHolderName(certificate),
                     issue_date: formatInputDate(certificate.issue_date),
                     expiry_date: formatInputDate(certificate.expiry_date),
+                    start_date: formatInputDate(certificate.start_date),
+                    end_date: formatInputDate(certificate.end_date),
+                    seminar_date: formatInputDate(certificate.seminar_date),
                     status: certificate.status || "Active"
-                });
+                };
+
+                if (active) {
+                    setFormData(loadedData);
+                }
 
             } catch (error) {
                 console.error("Fetch certificate error:", error);
 
-                setErrorMessage(
-                    error.response?.data?.message ||
-                    "Unable to load certificate details."
-                );
+                if (active) {
+                    setErrorMessage(
+                        error.response?.data?.message ||
+                        error.message ||
+                        "Unable to load certificate details."
+                    );
+                }
             } finally {
-                setLoading(false);
+                if (active) setLoading(false);
             }
         };
 
         fetchCertificate();
+
+        return () => {
+            active = false;
+        };
     }, [id]);
 
-    // Handle form input changes
     const handleChange = (event) => {
         const { name, value } = event.target;
 
@@ -111,20 +212,42 @@ function EditCertificate() {
         }));
     };
 
-    // Update certificate
+    const getCurrentHolder = () => {
+        const fields = categoryFields[formData.category] || [];
+
+        const holderField = fields.find((field) =>
+            field.name.endsWith("_name")
+        );
+
+        return holderField
+            ? formData[holderField.name] || ""
+            : formData.holder_name || "";
+    };
+
     const handleSubmit = async (event) => {
         event.preventDefault();
 
         setErrorMessage("");
         setSuccessMessage("");
 
-        if (
-            !formData.certificate_id.trim() ||
-            !formData.student_name.trim() ||
-            !formData.course_name.trim() ||
-            !formData.issue_date
-        ) {
-            setErrorMessage("Please fill in all required fields.");
+        const fields = categoryFields[formData.category] || [];
+
+        for (const field of fields) {
+            if (
+                field.required &&
+                !String(formData[field.name] || "").trim()
+            ) {
+                setErrorMessage(`${field.label} is required.`);
+                return;
+            }
+        }
+
+        const holderName = getCurrentHolder();
+
+        if (!holderName.trim() || !formData.issue_date) {
+            setErrorMessage(
+                "Holder name and issue date are required."
+            );
             return;
         }
 
@@ -141,16 +264,24 @@ function EditCertificate() {
         try {
             setSaving(true);
 
-            await api.put(`/certificates/${id}`, {
-                certificate_id: formData.certificate_id.trim(),
-                student_name: formData.student_name.trim(),
-                course_name: formData.course_name.trim(),
+            const payload = {
+                ...formData,
+                holder_name: holderName.trim(),
                 issue_date: formData.issue_date,
-                expiry_date: formData.expiry_date || null,
-                status: formData.status
-            });
+                expiry_date: formData.expiry_date || null
+            };
 
-            setSuccessMessage("Certificate updated successfully!");
+            // Certificate ID is deliberately not sent.
+            delete payload.certificate_id;
+            delete payload.id;
+            delete payload.created_at;
+            delete payload.updated_at;
+
+            await api.put(`/certificates/${id}`, payload);
+
+            setSuccessMessage(
+                "Certificate updated successfully!"
+            );
 
             setTimeout(() => {
                 navigate("/admin/manage-certificates");
@@ -168,7 +299,6 @@ function EditCertificate() {
         }
     };
 
-    // Logout
     const handleLogout = () => {
         localStorage.removeItem("proofmark_token");
         localStorage.removeItem("proofmark_admin");
@@ -176,10 +306,11 @@ function EditCertificate() {
         navigate("/admin/login", { replace: true });
     };
 
-    return (
-        <div className="dashboard-layout">
+    const visibleFields = categoryFields[formData.category] || [];
 
-            {/* MOBILE OVERLAY */}
+    return (
+        <div className="dashboard-layout edit-dashboard-layout">
+
             {sidebarOpen && (
                 <div
                     className="sidebar-overlay"
@@ -187,17 +318,15 @@ function EditCertificate() {
                 />
             )}
 
-            {/* SIDEBAR */}
             <aside
                 className={`dashboard-sidebar ${
                     sidebarOpen ? "open" : ""
                 }`}
             >
-
                 <div className="sidebar-brand">
                     <img
                         src="/logo.png"
-                        alt="Proofmark Logo"
+                        alt="The Net Rider Logo"
                         className="sidebar-logo-img"
                     />
 
@@ -213,7 +342,6 @@ function EditCertificate() {
                 <p className="sidebar-label">MAIN MENU</p>
 
                 <nav className="sidebar-nav">
-
                     <button
                         className="nav-item"
                         onClick={() => navigate("/admin/dashboard")}
@@ -239,20 +367,16 @@ function EditCertificate() {
                         <PlusCircle size={19} />
                         <span>Add Certificate</span>
                     </button>
-
                 </nav>
 
                 <div className="sidebar-bottom">
-
                     <div className="admin-profile">
                         <div className="profile-avatar">
-                            {admin.username?.charAt(0)?.toUpperCase() || "A"}
+                            {adminName.charAt(0).toUpperCase()}
                         </div>
 
                         <div className="profile-info">
-                            <strong>
-                                {admin.username || "Administrator"}
-                            </strong>
+                            <strong>{adminName}</strong>
                             <span>Super Admin</span>
                         </div>
                     </div>
@@ -264,16 +388,12 @@ function EditCertificate() {
                         <LogOut size={18} />
                         Logout
                     </button>
-
                 </div>
-
             </aside>
 
-            {/* MAIN CONTENT */}
             <main className="dashboard-main">
 
                 <header className="dashboard-header">
-
                     <button
                         className="mobile-menu-button"
                         onClick={() => setSidebarOpen(true)}
@@ -291,13 +411,11 @@ function EditCertificate() {
                         <ShieldCheck size={19} />
                         <span>Secure Admin Panel</span>
                     </div>
-
                 </header>
 
-                <section className="dashboard-content">
+                <section className="dashboard-content edit-content">
 
                     <div className="edit-page-intro">
-
                         <div>
                             <span className="edit-eyebrow">
                                 CERTIFICATE MANAGEMENT
@@ -306,7 +424,8 @@ function EditCertificate() {
                             <h2>Edit Certificate Details</h2>
 
                             <p>
-                                Make changes to the selected certificate record.
+                                Update the information of your selected
+                                certificate.
                             </p>
                         </div>
 
@@ -319,7 +438,6 @@ function EditCertificate() {
                             <ArrowLeft size={17} />
                             Back to Certificates
                         </button>
-
                     </div>
 
                     <div className="edit-form-card">
@@ -332,25 +450,19 @@ function EditCertificate() {
                             <div>
                                 <h3>Certificate Information</h3>
                                 <p>
-                                    Update the information below and save changes.
+                                    Update the information below and save
+                                    your changes.
                                 </p>
                             </div>
                         </div>
 
                         {loading ? (
-
                             <div className="edit-loading">
                                 <LoaderCircle size={28} />
                                 <span>Loading certificate details...</span>
                             </div>
-
                         ) : (
-
-                            <form
-                                className="edit-certificate-form"
-                                onSubmit={handleSubmit}
-                            >
-
+                            <>
                                 {errorMessage && (
                                     <div className="edit-alert error">
                                         {errorMessage}
@@ -363,161 +475,151 @@ function EditCertificate() {
                                     </div>
                                 )}
 
-                                <div className="edit-form-grid">
-
-                                    <div className="edit-field">
-                                        <label htmlFor="certificate_id">
-                                            Certificate ID
-                                            <span>*</span>
-                                        </label>
-
-                                        <input
-                                            id="certificate_id"
-                                            type="text"
-                                            name="certificate_id"
-                                            value={formData.certificate_id}
-                                            onChange={handleChange}
-                                            placeholder="e.g. PM-2026-001"
-                                            required
-                                        />
-                                    </div>
-
-                                    <div className="edit-field">
-                                        <label htmlFor="student_name">
-                                            Student Name
-                                            <span>*</span>
-                                        </label>
-
-                                        <input
-                                            id="student_name"
-                                            type="text"
-                                            name="student_name"
-                                            value={formData.student_name}
-                                            onChange={handleChange}
-                                            placeholder="Enter student name"
-                                            required
-                                        />
-                                    </div>
-
-                                    <div className="edit-field edit-full-width">
-                                        <label htmlFor="course_name">
-                                            Course Name
-                                            <span>*</span>
-                                        </label>
-
-                                        <input
-                                            id="course_name"
-                                            type="text"
-                                            name="course_name"
-                                            value={formData.course_name}
-                                            onChange={handleChange}
-                                            placeholder="Enter course name"
-                                            required
-                                        />
-                                    </div>
-
-                                    <div className="edit-field">
-                                        <label htmlFor="issue_date">
-                                            Issue Date
-                                            <span>*</span>
-                                        </label>
-
-                                        <input
-                                            id="issue_date"
-                                            type="date"
-                                            name="issue_date"
-                                            value={formData.issue_date}
-                                            onChange={handleChange}
-                                            required
-                                        />
-                                    </div>
-
-                                    <div className="edit-field">
-                                        <label htmlFor="expiry_date">
-                                            Expiry Date
-                                        </label>
-
-                                        <input
-                                            id="expiry_date"
-                                            type="date"
-                                            name="expiry_date"
-                                            value={formData.expiry_date}
-                                            onChange={handleChange}
-                                        />
-
-                                        <small>
-                                            Leave empty if the certificate has no expiry.
-                                        </small>
-                                    </div>
-
-                                    <div className="edit-field edit-full-width">
-                                        <label htmlFor="status">
-                                            Certificate Status
-                                            <span>*</span>
-                                        </label>
-
-                                        <select
-                                            id="status"
-                                            name="status"
-                                            value={formData.status}
-                                            onChange={handleChange}
-                                            required
-                                        >
-                                            <option value="Active">
-                                                Active
-                                            </option>
-
-                                            <option value="Revoked">
-                                                Revoked
-                                            </option>
-                                        </select>
-                                    </div>
-
-                                </div>
-
-                                <div className="edit-form-actions">
-
-                                    <button
-                                        type="button"
-                                        className="edit-cancel-button"
-                                        onClick={() =>
-                                            navigate("/admin/manage-certificates")
-                                        }
-                                        disabled={saving}
+                                {!errorMessage || formData.certificate_id ? (
+                                    <form
+                                        className="edit-certificate-form"
+                                        onSubmit={handleSubmit}
                                     >
-                                        Cancel
-                                    </button>
+                                        <div className="edit-readonly-info">
+                                            <span>Certificate ID</span>
+                                            <strong>
+                                                {formData.certificate_id}
+                                            </strong>
+                                            <small>
+                                                Certificate ID cannot be changed.
+                                            </small>
+                                        </div>
 
-                                    <button
-                                        type="submit"
-                                        className="edit-save-button"
-                                        disabled={saving}
-                                    >
-                                        {saving ? (
-                                            <>
-                                                <LoaderCircle size={18} />
-                                                Saving...
-                                            </>
-                                        ) : (
-                                            <>
-                                                <Save size={18} />
-                                                Save Changes
-                                            </>
-                                        )}
-                                    </button>
+                                        <div className="edit-category-info">
+                                            <span>Certificate Category</span>
+                                            <strong>
+                                                {categoryLabels[formData.category]}
+                                            </strong>
+                                        </div>
 
-                                </div>
+                                        <div className="edit-form-grid">
 
-                            </form>
+                                            {visibleFields.map((field) => (
+                                                <div
+                                                    className="edit-field"
+                                                    key={field.name}
+                                                >
+                                                    <label htmlFor={field.name}>
+                                                        {field.label}
+                                                        {field.required && (
+                                                            <span>*</span>
+                                                        )}
+                                                    </label>
 
+                                                    <input
+                                                        id={field.name}
+                                                        type={field.type || "text"}
+                                                        name={field.name}
+                                                        value={
+                                                            formData[field.name] || ""
+                                                        }
+                                                        onChange={handleChange}
+                                                        placeholder={`Enter ${field.label.toLowerCase()}`}
+                                                        required={field.required}
+                                                    />
+                                                </div>
+                                            ))}
+
+                                            <div className="edit-field">
+                                                <label htmlFor="issue_date">
+                                                    Issue Date <span>*</span>
+                                                </label>
+
+                                                <input
+                                                    id="issue_date"
+                                                    type="date"
+                                                    name="issue_date"
+                                                    value={formData.issue_date}
+                                                    onChange={handleChange}
+                                                    required
+                                                />
+                                            </div>
+
+                                            <div className="edit-field">
+                                                <label htmlFor="expiry_date">
+                                                    Expiry Date
+                                                </label>
+
+                                                <input
+                                                    id="expiry_date"
+                                                    type="date"
+                                                    name="expiry_date"
+                                                    value={formData.expiry_date}
+                                                    onChange={handleChange}
+                                                />
+
+                                                <small>
+                                                    Leave empty if there is no expiry.
+                                                </small>
+                                            </div>
+
+                                            <div className="edit-field edit-full-width">
+                                                <label htmlFor="status">
+                                                    Certificate Status
+                                                    <span>*</span>
+                                                </label>
+
+                                                <select
+                                                    id="status"
+                                                    name="status"
+                                                    value={formData.status}
+                                                    onChange={handleChange}
+                                                    required
+                                                >
+                                                    <option value="Active">
+                                                        Active
+                                                    </option>
+
+                                                    <option value="Revoked">
+                                                        Revoked
+                                                    </option>
+                                                </select>
+                                            </div>
+
+                                        </div>
+
+                                        <div className="edit-form-actions">
+                                            <button
+                                                type="button"
+                                                className="edit-cancel-button"
+                                                onClick={() =>
+                                                    navigate("/admin/manage-certificates")
+                                                }
+                                                disabled={saving}
+                                            >
+                                                Cancel
+                                            </button>
+
+                                            <button
+                                                type="submit"
+                                                className="edit-save-button"
+                                                disabled={saving}
+                                            >
+                                                {saving ? (
+                                                    <>
+                                                        <LoaderCircle size={18} />
+                                                        Saving...
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        <Save size={18} />
+                                                        Save Changes
+                                                    </>
+                                                )}
+                                            </button>
+                                        </div>
+                                    </form>
+                                ) : null}
+                            </>
                         )}
-
                     </div>
-
                 </section>
-
             </main>
-
         </div>
     );
 }
