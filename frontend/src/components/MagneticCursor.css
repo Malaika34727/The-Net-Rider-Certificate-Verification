@@ -1,0 +1,109 @@
+
+/* ===== THE NET RIDER MAGNETIC CURSOR ===== */
+
+.magnetic-cursor {
+    --cursor-x: -100px;
+    --cursor-y: -100px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999999;
+    pointer-events: none;
+    opacity: 0;
+
+    transform: translate3d(
+        var(--cursor-x),
+        var(--cursor-y),
+        0
+    ) translate(-50%, -50%);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.13s cubic-bezier(0.22, 1, 0.36, 1);
+
+    will-change: transform;
+}
+
+.magnetic-cursor.cursor-visible {
+    opacity: 1;
+}
+
+.magnetic-cursor-ring {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(100, 121, 135, 0.85);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(184, 197, 204, 0.08);
+    box-shadow:
+        0 0 12px rgba(184, 197, 204, 0.15),
+        inset 0 0 8px rgba(255, 255, 255, 0.12);
+
+    transition:
+        width 0.3s ease,
+        height 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.magnetic-cursor-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #647987;
+    box-shadow: 0 0 8px rgba(100, 121, 135, 0.7);
+    transition: all 0.3s ease;
+}
+
+/* Magnetic hover */
+
+.magnetic-cursor.cursor-hover .magnetic-cursor-ring {
+    width: 52px;
+    height: 52px;
+
+    border-color: #B8C5CC;
+    background: rgba(184, 197, 204, 0.16);
+
+    box-shadow:
+        0 0 18px rgba(184, 197, 204, 0.35),
+        0 0 35px rgba(100, 121, 135, 0.18),
+        inset 0 0 12px rgba(255, 255, 255, 0.2);
+}
+
+.magnetic-cursor.cursor-hover .magnetic-cursor-dot {
+    width: 8px;
+    height: 8px;
+    background: #FFFFFF;
+    box-shadow: 0 0 12px #FFFFFF;
+}
+
+/* Hide normal mouse cursor on desktop */
+
+@media (hover: hover) and (pointer: fine) {
+    body,
+    body * {
+        cursor: none !important;
+    }
+}
+
+/* Keep normal cursor on touch devices */
+
+@media (hover: none), (pointer: coarse) {
+    .magnetic-cursor {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .magnetic-cursor,
+    .magnetic-cursor-ring,
+    .magnetic-cursor-dot {
+        transition: none;
+    }
+}

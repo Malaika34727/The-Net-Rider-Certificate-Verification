@@ -1,6 +1,9 @@
 
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
+// Global Cursor
+import MagneticCursor from "./components/MagneticCursor";
+
 // Client Side
 import Home from "./pages/Home";
 import VerifyCertificate from "./pages/VerifyCertificate";
@@ -22,6 +25,10 @@ import ProtectedRoute from "./components/ProtectedRoute";
 function App() {
     return (
         <BrowserRouter>
+
+            {/* Global Magnetic Cursor */}
+            <MagneticCursor />
+
             <Routes>
 
                 {/* PUBLIC CLIENT SIDE */}
@@ -39,7 +46,7 @@ function App() {
                     element={<VerificationResult />}
                 />
 
-                {/* ADMIN LOGIN + CREATE ACCOUNT */}
+                {/* ADMIN LOGIN */}
                 <Route
                     path="/admin/login"
                     element={<AdminLogin />}
