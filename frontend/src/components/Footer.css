@@ -1,31 +1,81 @@
 
 /* =========================================
-   THE NET RIDER - PREMIUM FOOTER
-   Navy | Steel Blue | Silver | White
+   THE NET RIDER - PREMIUM RED NAVY FOOTER
+   Deep Navy | Crimson Red | Silver | White
 ========================================= */
 
 .nr-footer {
     position: relative;
+    isolation: isolate;
     overflow: hidden;
-    background: #142638;
-    color: #ffffff;
-    padding: 75px 6% 0;
-    border-top: 1px solid rgba(184, 197, 204, 0.2);
+    padding: 78px 6% 0;
+    color: #FFFFFF;
+
+    background:
+        radial-gradient(
+            circle at 15% 100%,
+            rgba(196, 61, 77, 0.13),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 0%,
+            rgba(100, 121, 135, 0.20),
+            transparent 35%
+        ),
+        linear-gradient(
+            125deg,
+            #101F2E 0%,
+            #142638 55%,
+            #20394D 100%
+        );
+
+    border-top: 1px solid rgba(196, 61, 77, 0.45);
+}
+
+.nr-footer *,
+.nr-footer *::before,
+.nr-footer *::after {
+    box-sizing: border-box;
 }
 
 /* Background Glow */
 
 .nr-footer-glow {
     position: absolute;
-    width: 450px;
-    height: 450px;
-    top: -250px;
+    z-index: -1;
+    width: 480px;
+    height: 480px;
+    top: -280px;
     left: 35%;
-    background: rgba(100, 121, 135, 0.16);
-    filter: blur(100px);
+
+    background: rgba(196, 61, 77, 0.17);
+    filter: blur(110px);
     border-radius: 50%;
     pointer-events: none;
+
     animation: footerGlow 7s ease-in-out infinite alternate;
+}
+
+.nr-footer::before,
+.nr-footer::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(184, 197, 204, 0.10);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.nr-footer::before {
+    top: -270px;
+    right: -100px;
+}
+
+.nr-footer::after {
+    bottom: -270px;
+    left: -120px;
 }
 
 /* Main Layout */
@@ -35,9 +85,11 @@
     z-index: 1;
     max-width: 1400px;
     margin: auto;
+
     display: grid;
     grid-template-columns: 1.5fr 0.8fr 1fr 1.2fr;
     gap: 55px;
+
     padding-bottom: 60px;
 }
 
@@ -52,16 +104,23 @@
 }
 
 .nr-footer-logo-img {
-    width: 53px;
-    height: 53px;
+    width: 58px;
+    height: 58px;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(184, 197, 204, 0.3);
-    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(184, 197, 204, 0.35);
+    border-radius: 13px;
+
     overflow: hidden;
     transition: 0.4s ease;
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
 .nr-footer-logo-img img {
@@ -72,9 +131,12 @@
 }
 
 .nr-footer-logo:hover .nr-footer-logo-img {
-    transform: translateY(-4px) rotate(-3deg);
-    box-shadow: 0 0 25px rgba(184, 197, 204, 0.3);
-    border-color: #ffffff;
+    transform: translateY(-4px);
+    border-color: #D98791;
+
+    box-shadow:
+        0 8px 25px rgba(196, 61, 77, 0.22),
+        0 0 18px rgba(196, 61, 77, 0.15);
 }
 
 .nr-footer-logo:hover img {
@@ -83,7 +145,7 @@
 
 .nr-footer-brand-name {
     display: block;
-    color: #ffffff;
+    color: #FFFFFF;
     font-size: 17px;
     font-weight: 800;
     letter-spacing: 1.4px;
@@ -91,7 +153,7 @@
 
 .nr-footer-logo small {
     display: block;
-    color: #b8c5cc;
+    color: #B8C5CC;
     font-size: 9px;
     letter-spacing: 2px;
     margin-top: 5px;
@@ -99,7 +161,7 @@
 
 .nr-footer-brand > p {
     max-width: 310px;
-    color: #b8c5cc;
+    color: #B8C5CC;
     font-size: 13px;
     line-height: 1.9;
     margin-bottom: 23px;
@@ -111,25 +173,28 @@
     display: flex;
     align-items: center;
     gap: 9px;
-    color: #e5ebef;
+
+    color: #E5EBEF;
     font-size: 12px;
     font-weight: 600;
 }
 
 .nr-footer-tagline svg {
-    color: #b8c5cc;
+    color: #D98791;
     flex-shrink: 0;
 }
 
 /* Section Headings */
 
 .nr-footer-main h3 {
-    color: #ffffff;
+    position: relative;
+    color: #FFFFFF;
+
     font-size: 15px;
     font-weight: 750;
+
     margin: 8px 0 25px;
-    position: relative;
-    padding-bottom: 12px;
+    padding-bottom: 13px;
 }
 
 .nr-footer-main h3::after {
@@ -137,15 +202,23 @@
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 35px;
-    height: 2px;
-    background: linear-gradient(90deg, #ffffff, #647987);
+
+    width: 38px;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        #C43D4D,
+        #E58A94,
+        transparent
+    );
+
     border-radius: 5px;
-    transition: width 0.3s ease;
+    transition: width 0.35s ease;
 }
 
 .nr-footer-main > div:hover h3::after {
-    width: 65px;
+    width: 75px;
 }
 
 /* Quick Links */
@@ -159,28 +232,36 @@
 .nr-footer-links a {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    color: #b8c5cc;
+    gap: 9px;
+
+    color: #B8C5CC;
     font-size: 13px;
+    text-decoration: none;
+
     margin-bottom: 16px;
     transition: 0.3s ease;
 }
 
 .nr-footer-links a:hover {
-    color: #ffffff;
+    color: #FFFFFF;
     transform: translateX(6px);
 }
 
 .nr-footer-links a svg {
-    color: #647987;
+    color: #D66B78;
     flex-shrink: 0;
+    transition: 0.3s ease;
+}
+
+.nr-footer-links a:hover svg {
+    color: #FFFFFF;
+    filter: drop-shadow(0 0 5px rgba(196, 61, 77, 0.8));
 }
 
 /* Contact */
 
 .nr-footer-contact > p {
-    color: #b8c5cc;
+    color: #B8C5CC;
     font-size: 13px;
     line-height: 1.8;
     margin-bottom: 20px;
@@ -190,52 +271,89 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #dce4e9;
+
+    color: #DCE4E9;
     font-size: 12px;
     text-decoration: none;
+
     margin-bottom: 18px;
     transition: 0.3s ease;
     overflow-wrap: anywhere;
 }
 
 .nr-footer-contact > a:not(.nr-footer-contact-btn):hover {
-    color: #ffffff;
+    color: #FFFFFF;
     transform: translateX(4px);
 }
 
 .nr-footer-contact > a svg {
-    color: #b8c5cc;
+    color: #D98791;
     flex-shrink: 0;
 }
 
-/* Contact Button */
+/* Premium Contact Button */
 
 .nr-footer-contact-btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    padding: 12px 17px;
-    color: #142638;
+
+    padding: 13px 19px;
+    overflow: hidden;
+
+    color: #FFFFFF;
+
     background: linear-gradient(
-        120deg,
-        #ffffff,
-        #b8c5cc,
-        #e9eef1,
-        #ffffff
+        115deg,
+        #A83243,
+        #C43D4D,
+        #D65363
     );
-    background-size: 200% 200%;
-    border-radius: 8px;
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 9px;
+
     font-size: 12px;
     font-weight: 800;
     text-decoration: none;
-    transition: 0.4s ease;
+
+    box-shadow: 0 8px 22px rgba(168, 50, 67, 0.25);
+    transition: 0.35s ease;
+}
+
+.nr-footer-contact-btn::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -120%;
+
+    width: 65%;
+    height: 200%;
+
+    transform: rotate(25deg);
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.40),
+        transparent
+    );
+
+    transition: left 0.7s ease;
+}
+
+.nr-footer-contact-btn:hover::before {
+    left: 150%;
 }
 
 .nr-footer-contact-btn:hover {
-    background-position: 100% 50%;
     transform: translateY(-4px);
-    box-shadow: 0 8px 25px rgba(184, 197, 204, 0.25);
+
+    box-shadow:
+        0 12px 28px rgba(196, 61, 77, 0.35),
+        0 0 18px rgba(196, 61, 77, 0.15);
 }
 
 /* Bottom Bar */
@@ -243,10 +361,13 @@
 .nr-footer-bottom {
     position: relative;
     z-index: 1;
+
     max-width: 1400px;
+    min-height: 78px;
     margin: auto;
-    min-height: 75px;
-    border-top: 1px solid rgba(184, 197, 204, 0.2);
+
+    border-top: 1px solid rgba(184, 197, 204, 0.17);
+
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -254,7 +375,7 @@
 }
 
 .nr-footer-bottom p {
-    color: #9eafb9;
+    color: #AAB9C2;
     font-size: 12px;
     margin: 0;
 }
@@ -263,12 +384,16 @@
     letter-spacing: 0.5px;
 }
 
+.nr-footer-bottom p span {
+    color: #D98791;
+}
+
 /* Animations */
 
 @keyframes footerGlow {
     from {
         transform: translateX(-40px);
-        opacity: 0.5;
+        opacity: 0.45;
     }
 
     to {
@@ -319,7 +444,10 @@
         animation: none;
     }
 
-    .nr-footer * {
+    .nr-footer *,
+    .nr-footer *::before,
+    .nr-footer *::after {
         transition: none !important;
+        animation: none !important;
     }
 }

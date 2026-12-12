@@ -1,5 +1,7 @@
 
-/* ===== THE NET RIDER MAGNETIC CURSOR ===== */
+/* =========================================
+   THE NET RIDER - PREMIUM NAVY RED CURSOR
+========================================= */
 
 .magnetic-cursor {
     --cursor-x: -100px;
@@ -25,24 +27,33 @@
     will-change: transform;
 }
 
+/* Cursor Visible */
+
 .magnetic-cursor.cursor-visible {
     opacity: 1;
 }
 
+/* =========================================
+   OUTER CURSOR RING
+========================================= */
+
 .magnetic-cursor-ring {
     width: 34px;
     height: 34px;
-    border: 1px solid rgba(100, 121, 135, 0.85);
+
+    border: 1px solid rgba(196, 61, 77, 0.85);
     border-radius: 50%;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    background: rgba(184, 197, 204, 0.08);
+    background: rgba(196, 61, 77, 0.07);
+
     box-shadow:
-        0 0 12px rgba(184, 197, 204, 0.15),
-        inset 0 0 8px rgba(255, 255, 255, 0.12);
+        0 0 12px rgba(196, 61, 77, 0.18),
+        0 0 22px rgba(16, 31, 46, 0.15),
+        inset 0 0 8px rgba(255, 255, 255, 0.08);
 
     transition:
         width 0.3s ease,
@@ -52,38 +63,59 @@
         box-shadow 0.3s ease;
 }
 
+/* =========================================
+   CENTER DOT
+========================================= */
+
 .magnetic-cursor-dot {
     width: 5px;
     height: 5px;
+
     border-radius: 50%;
-    background: #647987;
-    box-shadow: 0 0 8px rgba(100, 121, 135, 0.7);
+
+    background: #FFFFFF;
+
+    box-shadow:
+        0 0 8px #FFFFFF,
+        0 0 15px rgba(196, 61, 77, 0.7);
+
     transition: all 0.3s ease;
 }
 
-/* Magnetic hover */
+/* =========================================
+   MAGNETIC HOVER EFFECT
+========================================= */
 
 .magnetic-cursor.cursor-hover .magnetic-cursor-ring {
     width: 52px;
     height: 52px;
 
-    border-color: #B8C5CC;
-    background: rgba(184, 197, 204, 0.16);
+    border: 1px solid #E66A78;
+
+    background: rgba(196, 61, 77, 0.16);
 
     box-shadow:
-        0 0 18px rgba(184, 197, 204, 0.35),
-        0 0 35px rgba(100, 121, 135, 0.18),
-        inset 0 0 12px rgba(255, 255, 255, 0.2);
+        0 0 15px rgba(196, 61, 77, 0.5),
+        0 0 30px rgba(196, 61, 77, 0.28),
+        0 0 45px rgba(168, 50, 67, 0.15),
+        inset 0 0 12px rgba(255, 255, 255, 0.12);
 }
 
 .magnetic-cursor.cursor-hover .magnetic-cursor-dot {
     width: 8px;
     height: 8px;
+
     background: #FFFFFF;
-    box-shadow: 0 0 12px #FFFFFF;
+
+    box-shadow:
+        0 0 10px #FFFFFF,
+        0 0 20px #C43D4D,
+        0 0 30px rgba(196, 61, 77, 0.8);
 }
 
-/* Hide normal mouse cursor on desktop */
+/* =========================================
+   HIDE NORMAL MOUSE CURSOR ON DESKTOP
+========================================= */
 
 @media (hover: hover) and (pointer: fine) {
     body,
@@ -92,13 +124,19 @@
     }
 }
 
-/* Keep normal cursor on touch devices */
+/* =========================================
+   KEEP NORMAL CURSOR ON TOUCH DEVICES
+========================================= */
 
 @media (hover: none), (pointer: coarse) {
     .magnetic-cursor {
         display: none;
     }
 }
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
     .magnetic-cursor,

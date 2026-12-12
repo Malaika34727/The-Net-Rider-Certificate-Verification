@@ -78,7 +78,6 @@ const emptyForm = {
     seminar_name: "",
     seminar_date: "",
     issue_date: "",
-    expiry_date: "",
     status: "Active"
 };
 
@@ -170,7 +169,6 @@ function EditCertificate() {
                     category,
                     holder_name: getHolderName(certificate),
                     issue_date: formatInputDate(certificate.issue_date),
-                    expiry_date: formatInputDate(certificate.expiry_date),
                     start_date: formatInputDate(certificate.start_date),
                     end_date: formatInputDate(certificate.end_date),
                     seminar_date: formatInputDate(certificate.seminar_date),
@@ -251,24 +249,13 @@ function EditCertificate() {
             return;
         }
 
-        if (
-            formData.expiry_date &&
-            formData.expiry_date < formData.issue_date
-        ) {
-            setErrorMessage(
-                "Expiry date cannot be earlier than issue date."
-            );
-            return;
-        }
-
         try {
             setSaving(true);
 
             const payload = {
                 ...formData,
                 holder_name: holderName.trim(),
-                issue_date: formData.issue_date,
-                expiry_date: formData.expiry_date || null
+                issue_date: formData.issue_date
             };
 
             // Certificate ID is deliberately not sent.
@@ -538,24 +525,6 @@ function EditCertificate() {
                                                     onChange={handleChange}
                                                     required
                                                 />
-                                            </div>
-
-                                            <div className="edit-field">
-                                                <label htmlFor="expiry_date">
-                                                    Expiry Date
-                                                </label>
-
-                                                <input
-                                                    id="expiry_date"
-                                                    type="date"
-                                                    name="expiry_date"
-                                                    value={formData.expiry_date}
-                                                    onChange={handleChange}
-                                                />
-
-                                                <small>
-                                                    Leave empty if there is no expiry.
-                                                </small>
                                             </div>
 
                                             <div className="edit-field edit-full-width">

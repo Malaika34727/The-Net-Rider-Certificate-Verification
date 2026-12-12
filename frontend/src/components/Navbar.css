@@ -1,6 +1,6 @@
 
 /* =========================================
-   THE NET RIDER - PREMIUM NAVBAR
+   THE NET RIDER - NAVY & RED PREMIUM NAVBAR
 ========================================= */
 
 .main-navbar {
@@ -8,131 +8,225 @@
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: rgba(20, 38, 56, 0.96);
+
+    background: rgba(16, 31, 46, 0.98);
+
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(184, 197, 204, 0.18);
-    box-shadow: 0 8px 35px rgba(10, 25, 40, 0.18);
+
+    border-bottom: 1px solid rgba(196, 61, 77, 0.3);
+
+    box-shadow: 0 8px 35px rgba(10, 25, 40, 0.22);
+
     animation: navbarAppear 0.7s ease both;
 }
+
+/* TOP SHINE */
 
 .navbar-shine-line {
     position: absolute;
     top: 0;
     left: -100%;
+
     width: 100%;
     height: 2px;
+
     background: linear-gradient(
         90deg,
         transparent,
-        #ffffff,
-        #647987,
+        #C43D4D,
+        #FFFFFF,
+        #C43D4D,
         transparent
     );
+
     animation: navbarShine 5s linear infinite;
 }
 
+/* =========================================
+   NAVBAR CONTAINER
+========================================= */
+
 .navbar-container {
-    max-width: 1450px;
-    min-height: 88px;
-    padding: 0 6%;
+    width: 100%;
+    max-width: 1500px;
+
+    min-height: 95px;
+
+    padding: 0 5%;
     margin: auto;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 30px;
 }
 
-/* BRAND */
+/* =========================================
+   BRAND SECTION
+========================================= */
 
 .navbar-brand {
     display: flex;
     align-items: center;
-    gap: 13px;
+    justify-content: flex-start;
+
+    gap: 14px;
+
     text-decoration: none;
     flex-shrink: 0;
 }
 
+/* LOGO */
+
 .navbar-logo {
-    width: 53px;
-    height: 53px;
+    width: 105px;
+    height: 85px;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 13px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(184, 197, 204, 0.3);
-    overflow: hidden;
+
+    position: relative;
+    top: 7px;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    box-shadow: none;
+
+    overflow: visible;
+    flex-shrink: 0;
+
     transition: 0.4s ease;
 }
 
 .navbar-logo img {
-    width: 88%;
-    height: 88%;
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
     object-fit: contain;
+    object-position: center;
+
+    background: transparent;
+
     transition: transform 0.5s ease;
 }
 
+/* LOGO HOVER */
+
 .navbar-brand:hover .navbar-logo {
-    border-color: #ffffff;
-    box-shadow: 0 0 22px rgba(184, 197, 204, 0.35);
     transform: translateY(-2px);
 }
 
 .navbar-brand:hover .navbar-logo img {
-    transform: scale(1.09);
+    transform: scale(1.06);
+}
+
+/* =========================================
+   BRAND TEXT
+========================================= */
+
+.navbar-brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    position: relative;
+    top: -5px;
+
+    gap: 6px;
+
+    white-space: nowrap;
 }
 
 .navbar-brand-text h2 {
-    color: #ffffff;
-    font-size: 17px;
+    color: #FFFFFF;
+
+    font-size: 23px;
     font-weight: 800;
-    letter-spacing: 1.5px;
+
+    letter-spacing: 1.2px;
+    line-height: 1.2;
+
     margin: 0;
+
+    transition: color 0.3s ease;
+}
+
+.navbar-brand:hover .navbar-brand-text h2 {
+    color: #E66A78;
 }
 
 .navbar-brand-text span {
     display: block;
-    color: #b8c5cc;
+
+    color: #B8C5CC;
+
     font-size: 9px;
-    letter-spacing: 2.3px;
-    font-weight: 600;
-    margin-top: 5px;
+    font-weight: 700;
+
+    letter-spacing: 2.8px;
+
+    margin-top: 2px;
 }
 
-/* NAVIGATION LINKS */
+/* =========================================
+   NAVIGATION LINKS
+========================================= */
 
 .navbar-links {
     display: flex;
     align-items: center;
-    gap: 34px;
+
+    gap: 35px;
 }
 
 .nav-link {
     position: relative;
-    color: #d4dce1;
+
+    color: #D4DCE1;
+
     text-decoration: none;
-    font-size: 13px;
+
+    font-size: 14px;
     font-weight: 600;
+
     padding: 12px 0;
+
     transition: color 0.3s ease;
 }
 
 .nav-link::after {
     content: "";
+
     position: absolute;
     bottom: 3px;
     left: 0;
+
     width: 0;
     height: 2px;
-    background: linear-gradient(90deg, #ffffff, #647987);
+
+    background: linear-gradient(
+        90deg,
+        #A83243,
+        #E66A78
+    );
+
     border-radius: 5px;
+
+    box-shadow: 0 0 10px rgba(196, 61, 77, 0.35);
+
     transition: width 0.35s ease;
 }
 
 .nav-link:hover,
 .nav-link.active-link {
-    color: #ffffff;
+    color: #FFFFFF;
 }
 
 .nav-link:hover::after,
@@ -140,58 +234,86 @@
     width: 100%;
 }
 
-/* ADMIN BUTTON */
+/* =========================================
+   ADMIN BUTTON
+========================================= */
 
 .navbar-admin-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     gap: 9px;
+
     padding: 12px 18px;
+
     border-radius: 9px;
+
     text-decoration: none;
-    color: #142638;
+    color: #FFFFFF;
+
     background: linear-gradient(
         120deg,
-        #ffffff,
-        #b8c5cc,
-        #e9eef1,
-        #ffffff
+        #A83243,
+        #C43D4D,
+        #D95667,
+        #A83243
     );
+
     background-size: 200% 200%;
+
     font-size: 12px;
     font-weight: 800;
-    box-shadow: 0 5px 18px rgba(184, 197, 204, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.13);
+
+    box-shadow: 0 5px 18px rgba(196, 61, 77, 0.2);
+
     transition: all 0.4s ease;
 }
 
 .navbar-admin-btn:hover {
     background-position: 100% 50%;
+
     transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(184, 197, 204, 0.3);
+
+    box-shadow: 0 8px 25px rgba(196, 61, 77, 0.4);
 }
 
-/* MOBILE BUTTON */
+/* =========================================
+   MOBILE BUTTON
+========================================= */
 
 .navbar-menu-btn {
     display: none;
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(184, 197, 204, 0.3);
+
+    color: #FFFFFF;
+
+    background: rgba(196, 61, 77, 0.12);
+
+    border: 1px solid rgba(196, 61, 77, 0.4);
+
     border-radius: 9px;
+
     width: 43px;
     height: 43px;
+
     cursor: pointer;
+
     align-items: center;
     justify-content: center;
+
     transition: 0.3s ease;
 }
 
 .navbar-menu-btn:hover {
-    background: rgba(184, 197, 204, 0.2);
+    background: rgba(196, 61, 77, 0.3);
+    border-color: #C43D4D;
 }
 
-/* ANIMATIONS */
+/* =========================================
+   ANIMATIONS - PRESERVED
+========================================= */
 
 @keyframes navbarAppear {
     from {
@@ -211,67 +333,107 @@
     }
 }
 
-/* RESPONSIVE */
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
+
     .navbar-container {
-        padding: 0 4%;
+        padding: 0 3%;
+        gap: 15px;
+        min-height: 85px;
+    }
+
+    .navbar-logo {
+        width: 85px;
+        height: 75px;
+    }
+
+    .navbar-brand-text h2 {
+        font-size: 19px;
+    }
+
+    .navbar-brand-text span {
+        font-size: 8px;
+        letter-spacing: 2px;
     }
 
     .navbar-links {
-        gap: 20px;
+        gap: 19px;
     }
 
     .nav-link {
         font-size: 12px;
     }
-
-    .navbar-admin-btn {
-        padding: 11px 13px;
-    }
 }
 
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
 @media (max-width: 720px) {
+
     .navbar-container {
-        min-height: 75px;
+        min-height: 78px;
+        padding: 0 4%;
     }
 
     .navbar-logo {
-        width: 47px;
-        height: 47px;
+        width: 65px;
+        height: 60px;
     }
 
     .navbar-brand-text h2 {
-        font-size: 15px;
+        font-size: 16px;
+        letter-spacing: 0.5px;
+    }
+
+    .navbar-brand-text span {
+        font-size: 7px;
+        letter-spacing: 1.5px;
     }
 
     .navbar-menu-btn {
         display: flex;
+        flex-shrink: 0;
     }
 
     .navbar-links {
         position: absolute;
+
         top: 100%;
         left: 0;
+
         width: 100%;
+
         padding: 20px 6% 25px;
-        background: #142638;
-        border-top: 1px solid rgba(184, 197, 204, 0.15);
-        border-bottom: 1px solid rgba(184, 197, 204, 0.2);
+
+        background: #101F2E;
+
+        border-top: 1px solid rgba(196, 61, 77, 0.25);
+        border-bottom: 1px solid rgba(196, 61, 77, 0.3);
+
         display: flex;
         flex-direction: column;
         align-items: stretch;
+
         gap: 8px;
+
         opacity: 0;
         visibility: hidden;
+
         transform: translateY(-12px);
+
         transition: 0.3s ease;
-        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.25);
     }
 
     .navbar-links.active {
         opacity: 1;
         visibility: visible;
+
         transform: translateY(0);
     }
 
@@ -290,7 +452,43 @@
     }
 }
 
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .navbar-container {
+        padding: 0 10px;
+        gap: 8px;
+    }
+
+    .navbar-logo {
+        width: 52px;
+        height: 50px;
+    }
+
+    .navbar-brand {
+        gap: 6px;
+    }
+
+    .navbar-brand-text h2 {
+        font-size: 13px;
+        letter-spacing: 0.3px;
+    }
+
+    .navbar-brand-text span {
+        font-size: 6px;
+        letter-spacing: 1px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
+
     .main-navbar,
     .navbar-shine-line {
         animation: none;

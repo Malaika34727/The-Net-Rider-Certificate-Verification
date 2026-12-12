@@ -1,6 +1,7 @@
 
 /* =========================================
    THE NET RIDER - EDIT CERTIFICATE
+   Premium Colorful 3D Theme
 ========================================= */
 
 .edit-dashboard-layout {
@@ -14,6 +15,10 @@
     padding-bottom: 40px;
 }
 
+/* =========================================
+   PAGE INTRO
+========================================= */
+
 .edit-page-intro {
     display: flex;
     justify-content: space-between;
@@ -25,7 +30,7 @@
 
 .edit-eyebrow {
     display: inline-block;
-    color: #647987;
+    color: #E66A78;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -33,16 +38,23 @@
 }
 
 .edit-page-intro h2 {
-    color: #142638;
+    color: #FFFFFF;
     font-family: "Poppins", sans-serif;
     font-size: 28px;
+    font-weight: 800;
     margin-bottom: 7px;
+    text-shadow: 0 4px 13px rgba(0,0,0,0.22);
 }
 
 .edit-page-intro p {
-    color: #71818D;
+    color: #B8C9D4;
     font-size: 14px;
+    line-height: 1.6;
 }
+
+/* =========================================
+   BACK BUTTON
+========================================= */
 
 .edit-back-button {
     display: inline-flex;
@@ -50,85 +62,204 @@
     justify-content: center;
     gap: 8px;
     padding: 12px 17px;
-    background: #FFFFFF;
-    color: #142638;
-    border: 1px solid #DCE3E8;
+
+    background: linear-gradient(145deg, #35566E, #1B354A);
+    color: #EAF0F4;
+
+    border: 1px solid rgba(255,255,255,0.18);
     border-radius: 10px;
+
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 650;
     cursor: pointer;
     transition: 0.25s ease;
+
+    box-shadow:
+        0 5px 12px rgba(0,0,0,0.18),
+        inset 0 1px 3px rgba(255,255,255,0.16);
 }
 
 .edit-back-button:hover {
-    background: #F1F5F7;
-    border-color: #647987;
-    transform: translateY(-2px);
+    color: #FFB5BE;
+    background: linear-gradient(145deg, #496A81, #29475D);
+    border-color: #E66A78;
+    transform: translateY(-3px);
 }
 
-/* FORM CARD */
+/* =========================================
+   FORM CARD
+========================================= */
 
 .edit-form-card {
+    position: relative;
     width: 100%;
     max-width: 1000px;
+
     padding: 30px;
     margin-bottom: 40px;
-    background: #FFFFFF;
-    border: 1px solid #DFE6EA;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        145deg,
+        #294A61,
+        #1B354A 65%,
+        #122536
+    );
+
+    border: 1px solid rgba(255,255,255,0.18);
     border-radius: 19px;
-    box-shadow: 0 9px 30px rgba(20, 38, 56, 0.055);
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,0.28),
+        inset 0 2px 4px rgba(255,255,255,0.15),
+        inset 0 -4px 9px rgba(0,0,0,0.16);
 }
+
+.edit-form-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #C43D4D,
+        #E66A78,
+        #B8C5CC,
+        #527F9F,
+        #C43D4D
+    );
+
+    background-size: 200% 100%;
+    animation: editShine 5s linear infinite;
+}
+
+.edit-form-card::after {
+    content: "";
+    position: absolute;
+    top: -120px;
+    right: -120px;
+
+    width: 240px;
+    height: 240px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(230,106,120,0.10),
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+@keyframes editShine {
+    to {
+        background-position: 200% 0;
+    }
+}
+
+/* =========================================
+   FORM HEADING
+========================================= */
 
 .edit-form-heading {
     display: flex;
     align-items: center;
     gap: 15px;
+
     padding-bottom: 24px;
     margin-bottom: 27px;
-    border-bottom: 1px solid #E9EEF1;
+
+    border-bottom: 1px solid rgba(255,255,255,0.14);
 }
 
 .edit-heading-icon {
     width: 52px;
     height: 52px;
     min-width: 52px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     color: #FFFFFF;
-    background: #142638;
+
+    background: linear-gradient(
+        145deg,
+        #E66A78,
+        #C43D4D 65%,
+        #872B3C
+    );
+
+    border: 1px solid rgba(255,255,255,0.25);
     border-radius: 15px;
+
+    box-shadow:
+        0 8px 18px rgba(196,61,77,0.26),
+        inset 0 2px 4px rgba(255,255,255,0.30);
 }
 
 .edit-form-heading h3 {
-    color: #142638;
+    color: #FFFFFF;
     font-family: "Poppins", sans-serif;
     font-size: 18px;
+    font-weight: 800;
     margin-bottom: 5px;
 }
 
 .edit-form-heading p {
-    color: #7C8C97;
+    color: #AFC1CC;
     font-size: 13px;
 }
 
-/* READ ONLY INFORMATION */
+/* =========================================
+   READ ONLY INFORMATION
+========================================= */
 
 .edit-readonly-info,
 .edit-category-info {
     display: flex;
     flex-direction: column;
     gap: 7px;
+
     padding: 16px 18px;
     margin-bottom: 20px;
-    background: #F3F6F8;
-    border: 1px solid #DCE4E9;
+
+    background: linear-gradient(
+        145deg,
+        #315F83,
+        #23455F 65%,
+        #19364D
+    );
+
+    border: 1px solid rgba(255,255,255,0.17);
+    border-left: 4px solid #E66A78;
     border-radius: 11px;
+
+    box-shadow:
+        0 7px 15px rgba(0,0,0,0.16),
+        inset 0 1px 3px rgba(255,255,255,0.13);
+}
+
+.edit-category-info {
+    background: linear-gradient(
+        145deg,
+        #65547B,
+        #453B61 65%,
+        #292B48
+    );
+
+    border-left-color: #B59BCB;
 }
 
 .edit-readonly-info span,
 .edit-category-info span {
-    color: #71818D;
+    color: #D7B4BB;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1px;
@@ -137,17 +268,20 @@
 
 .edit-readonly-info strong,
 .edit-category-info strong {
-    color: #142638;
+    color: #FFFFFF;
     font-size: 15px;
+    font-weight: 750;
     overflow-wrap: anywhere;
 }
 
 .edit-readonly-info small {
-    color: #7C8C97;
+    color: #C4D3DC;
     font-size: 11px;
 }
 
-/* FORM GRID */
+/* =========================================
+   FORM GRID
+========================================= */
 
 .edit-form-grid {
     display: grid;
@@ -167,140 +301,245 @@
 }
 
 .edit-field label {
-    color: #263B4B;
+    color: #DCE7ED;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 750;
 }
 
 .edit-field label span {
-    color: #C43D4D;
+    color: #F08B98;
     margin-left: 4px;
 }
+
+/* =========================================
+   INPUTS AND SELECT
+========================================= */
 
 .edit-field input,
 .edit-field select {
     width: 100%;
     height: 49px;
     padding: 0 14px;
+
     outline: none;
-    color: #263B4B;
-    background: #FAFBFC;
-    border: 1px solid #DCE4E9;
+    color: #F0F5F8;
+
+    background: linear-gradient(
+        145deg,
+        #294A61,
+        #1A354A
+    );
+
+    border: 1px solid rgba(255,255,255,0.17);
     border-radius: 10px;
+
     font-family: "Inter", sans-serif;
     font-size: 13px;
+
     transition: all 0.25s ease;
+
+    box-shadow:
+        inset 0 2px 4px rgba(0,0,0,0.13),
+        0 3px 8px rgba(0,0,0,0.08);
+}
+
+.edit-field input:hover,
+.edit-field select:hover {
+    border-color: #7896A9;
 }
 
 .edit-field input:focus,
 .edit-field select:focus {
-    border-color: #647987;
-    background: #FFFFFF;
-    box-shadow: 0 0 0 3px rgba(100, 121, 135, 0.13);
+    background: linear-gradient(
+        145deg,
+        #35566E,
+        #223E53
+    );
+
+    border-color: #E66A78;
+
+    box-shadow:
+        0 0 0 3px rgba(196,61,77,0.17),
+        inset 0 2px 4px rgba(0,0,0,0.13);
 }
 
 .edit-field input::placeholder {
-    color: #A1ADB5;
+    color: #9EB2BF;
+}
+
+.edit-field select option {
+    color: #FFFFFF;
+    background: #19364D;
 }
 
 .edit-field small {
-    color: #82919A;
+    color: #AFC0CC;
     font-size: 11px;
+    line-height: 1.5;
 }
 
-/* ALERTS */
+/* =========================================
+   ALERTS
+========================================= */
 
 .edit-alert {
     padding: 14px 16px;
     margin-bottom: 22px;
+
     border-radius: 10px;
     font-size: 13px;
     line-height: 1.5;
+
+    box-shadow: 0 5px 12px rgba(0,0,0,0.13);
 }
 
 .edit-alert.error {
-    color: #B42332;
-    background: #FFF1F2;
-    border: 1px solid #F5C6CB;
+    color: #FFC0C7;
+
+    background: linear-gradient(
+        145deg,
+        #743747,
+        #4F2636
+    );
+
+    border: 1px solid rgba(255,120,139,0.35);
 }
 
 .edit-alert.success {
-    color: #176B49;
-    background: #EDF8F2;
-    border: 1px solid #BFE5D0;
+    color: #B6F4D0;
+
+    background: linear-gradient(
+        145deg,
+        #225B4A,
+        #164234
+    );
+
+    border: 1px solid rgba(93,220,153,0.35);
 }
 
-/* FORM ACTIONS */
+/* =========================================
+   FORM ACTIONS
+========================================= */
 
 .edit-form-actions {
     display: flex;
     align-items: center;
     justify-content: flex-end;
     gap: 13px;
+
     margin-top: 32px;
     padding-top: 24px;
-    border-top: 1px solid #E9EEF1;
+
+    border-top: 1px solid rgba(255,255,255,0.14);
 }
 
 .edit-cancel-button,
 .edit-save-button {
     min-height: 46px;
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 9px;
+
     padding: 0 21px;
+
     border-radius: 10px;
+
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 750;
+
     cursor: pointer;
     transition: all 0.25s ease;
 }
 
+/* Cancel Button */
+
 .edit-cancel-button {
-    color: #52636F;
-    background: #F2F5F7;
-    border: 1px solid #DCE4E9;
+    color: #E0EAF0;
+
+    background: linear-gradient(
+        145deg,
+        #49677D,
+        #29465C
+    );
+
+    border: 1px solid rgba(255,255,255,0.19);
+
+    box-shadow:
+        0 5px 12px rgba(0,0,0,0.17),
+        inset 0 1px 2px rgba(255,255,255,0.15);
 }
 
-.edit-cancel-button:hover {
-    background: #E6ECEF;
+.edit-cancel-button:hover:not(:disabled) {
+    color: #FFFFFF;
+    background: linear-gradient(145deg, #5D7D94, #35566E);
+    transform: translateY(-3px);
 }
+
+/* Save Button */
 
 .edit-save-button {
     color: #FFFFFF;
-    background: linear-gradient(135deg, #142638, #304C60);
-    border: 1px solid #304C60;
-    box-shadow: 0 6px 16px rgba(20, 38, 56, 0.13);
+
+    background: linear-gradient(
+        145deg,
+        #E66A78,
+        #C43D4D 60%,
+        #872B3C
+    );
+
+    border: 1px solid rgba(255,255,255,0.25);
+
+    box-shadow:
+        0 7px 16px rgba(196,61,77,0.27),
+        inset 0 2px 3px rgba(255,255,255,0.30),
+        inset 0 -3px 5px rgba(0,0,0,0.15);
 }
 
 .edit-save-button:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 9px 20px rgba(20, 38, 56, 0.2);
+    background: linear-gradient(
+        145deg,
+        #F08B98,
+        #D64D60 60%,
+        #A83243
+    );
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 11px 22px rgba(196,61,77,0.35),
+        inset 0 2px 4px rgba(255,255,255,0.35);
 }
 
 .edit-save-button:disabled,
 .edit-cancel-button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+    transform: none;
 }
 
-/* LOADING */
+/* =========================================
+   LOADING
+========================================= */
 
 .edit-loading {
     min-height: 230px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 14px;
-    color: #71818D;
+
+    color: #C0D0D9;
     font-size: 14px;
 }
 
 .edit-loading svg {
-    color: #647987;
+    color: #E66A78;
     animation: editSpin 1s linear infinite;
+    filter: drop-shadow(0 0 7px rgba(230,106,120,0.35));
 }
 
 @keyframes editSpin {
@@ -309,7 +548,9 @@
     }
 }
 
-/* RESPONSIVE */
+/* =========================================
+   RESPONSIVE
+========================================= */
 
 @media (max-width: 768px) {
     .edit-page-intro h2 {
@@ -364,5 +605,18 @@
     .edit-cancel-button,
     .edit-save-button {
         width: 100%;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .edit-form-card *,
+    .edit-form-card *::before,
+    .edit-form-card *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }

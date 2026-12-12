@@ -21,7 +21,6 @@ const initialForms = {
         student_name: "",
         course_name: "",
         issue_date: "",
-        expiry_date: "",
         status: "Active"
     },
 
@@ -30,7 +29,6 @@ const initialForms = {
         designation: "",
         department: "",
         issue_date: "",
-        expiry_date: "",
         status: "Active"
     },
 
@@ -41,7 +39,6 @@ const initialForms = {
         start_date: "",
         end_date: "",
         issue_date: "",
-        expiry_date: "",
         status: "Active"
     },
 
@@ -51,7 +48,6 @@ const initialForms = {
         degree_program: "",
         event_name: "",
         issue_date: "",
-        expiry_date: "",
         status: "Active"
     },
 
@@ -60,7 +56,6 @@ const initialForms = {
         seminar_name: "",
         seminar_date: "",
         issue_date: "",
-        expiry_date: "",
         status: "Active"
     }
 };
@@ -179,17 +174,9 @@ function AddCertificate() {
 
             const payload = {
                 category: category,
-
                 ...currentForm,
-
-                // Backend required field
                 holder_name: holderName,
-
-                // Required issue date
-                issue_date: currentForm.issue_date,
-
-                // Optional expiry date
-                expiry_date: currentForm.expiry_date || null
+                issue_date: currentForm.issue_date
             };
 
             const response = await api.post(
@@ -257,24 +244,6 @@ function AddCertificate() {
                 "",
                 "date"
             )}
-
-            <div className="form-group">
-                <label htmlFor="expiry_date">
-                    Expiry Date
-                </label>
-
-                <input
-                    id="expiry_date"
-                    type="date"
-                    name="expiry_date"
-                    value={currentForm.expiry_date}
-                    onChange={handleChange}
-                />
-
-                <small>
-                    Leave empty if the certificate does not expire.
-                </small>
-            </div>
         </>
     );
 

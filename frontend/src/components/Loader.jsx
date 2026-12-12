@@ -9,18 +9,6 @@ function Loader({ text = "Verifying your certificate..." }) {
 
             <div className="nr-loader-content">
 
-                {/* Logo */}
-                <div className="nr-loader-logo-wrapper">
-                    <div className="nr-loader-ring"></div>
-
-                    <div className="nr-loader-logo">
-                        <img
-                            src="/logo.png"
-                            alt="The Net Rider Logo"
-                        />
-                    </div>
-                </div>
-
                 {/* Brand */}
                 <h3>THE NET RIDER</h3>
 

@@ -12,6 +12,7 @@
     --contact-text: #243746;
     --contact-muted: #71808B;
     --contact-red: #C43D4D;
+    --contact-red-dark: #A83243;
 }
 
 .contact-page {
@@ -35,9 +36,9 @@
     justify-content: center;
     text-align: center;
     background:
-        radial-gradient(circle at 85% 15%, rgba(184,197,204,0.15), transparent 30%),
+        radial-gradient(circle at 85% 15%, rgba(196,61,77,0.20), transparent 30%),
         radial-gradient(circle at 10% 90%, rgba(100,121,135,0.18), transparent 35%),
-        linear-gradient(125deg, #102232, #142638 55%, #20394D);
+        linear-gradient(125deg, #101F2E, #142638 55%, #263E50);
     overflow: hidden;
 }
 
@@ -59,11 +60,11 @@
     height: 420px;
     right: -160px;
     top: -200px;
-    border: 1px solid rgba(184,197,204,0.16);
+    border: 1px solid rgba(196,61,77,0.25);
     border-radius: 50%;
     box-shadow:
-        0 0 0 35px rgba(184,197,204,0.025),
-        0 0 0 70px rgba(184,197,204,0.02);
+        0 0 0 35px rgba(196,61,77,0.035),
+        0 0 0 70px rgba(196,61,77,0.025);
     animation: contactOrbit 18s linear infinite;
 }
 
@@ -78,7 +79,7 @@
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    color: var(--contact-silver);
+    color: #E18B95;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2.5px;
@@ -102,9 +103,9 @@
     background: linear-gradient(
         100deg,
         #FFFFFF,
-        #B8C5CC,
-        #FFFFFF,
-        #879BA8
+        #E18B95,
+        #C43D4D,
+        #FFFFFF
     );
     background-size: 200% auto;
     -webkit-background-clip: text;
@@ -128,10 +129,10 @@
     gap: 10px;
     margin-top: 28px;
     padding: 14px 23px;
-    border: 1px solid rgba(255,255,255,0.35);
+    border: 1px solid rgba(255,255,255,0.15);
     border-radius: 7px;
-    background: linear-gradient(110deg, #FFFFFF, #B8C5CC);
-    color: var(--contact-navy);
+    background: linear-gradient(110deg, #C43D4D, #A83243);
+    color: #FFFFFF;
     font-size: 12px;
     font-weight: 800;
     transition: 0.35s;
@@ -140,8 +141,8 @@
 
 .contact-hero-btn:hover {
     transform: translateY(-5px);
-    background: #FFFFFF;
-    box-shadow: 0 12px 30px rgba(184,197,204,0.2);
+    background: linear-gradient(110deg, #D64D5D, #B63849);
+    box-shadow: 0 12px 30px rgba(196,61,77,0.3);
 }
 
 .contact-hero-btn svg {
@@ -164,7 +165,7 @@
 
 .contact-hero-circle {
     position: absolute;
-    border: 1px solid rgba(184,197,204,0.2);
+    border: 1px solid rgba(196,61,77,0.22);
     border-radius: 50%;
     animation: contactPulse 5s ease-in-out infinite;
 }
@@ -192,7 +193,7 @@
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    color: rgba(184,197,204,0.25);
+    color: rgba(225,139,149,0.35);
     animation: contactFloat 5s ease-in-out infinite;
 }
 
@@ -226,7 +227,7 @@
 }
 
 .contact-eyebrow {
-    color: var(--contact-steel);
+    color: var(--contact-red);
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2.5px;
@@ -242,7 +243,7 @@
 
 .contact-info h2 span {
     display: block;
-    color: var(--contact-steel);
+    color: var(--contact-red);
 }
 
 .contact-info-description {
@@ -271,9 +272,9 @@
 
 .contact-info-item:hover {
     background: #FFFFFF;
-    border-color: #DCE4E8;
+    border-color: rgba(196,61,77,0.25);
     transform: translateX(6px);
-    box-shadow: 0 12px 30px rgba(20,38,56,0.06);
+    box-shadow: 0 12px 30px rgba(20,38,56,0.07);
 }
 
 .contact-info-icon {
@@ -284,14 +285,16 @@
     display: grid;
     place-items: center;
     border-radius: 11px;
-    background: linear-gradient(145deg, #142638, #304B5F);
+    background: linear-gradient(145deg, #142638, #263E50);
     color: #FFFFFF;
     box-shadow: 0 8px 20px rgba(20,38,56,0.13);
     transition: 0.35s;
 }
 
 .contact-info-item:hover .contact-info-icon {
+    background: linear-gradient(145deg, #C43D4D, #A83243);
     transform: rotate(-7deg) scale(1.08);
+    box-shadow: 0 8px 20px rgba(196,61,77,0.2);
 }
 
 .contact-info-item h3 {
@@ -334,11 +337,11 @@
     gap: 14px;
     margin-top: 35px;
     padding: 22px;
-    border: 1px solid rgba(184,197,204,0.25);
+    border: 1px solid rgba(196,61,77,0.2);
     border-radius: 12px;
     background:
-        radial-gradient(circle at 90% 10%, rgba(184,197,204,0.15), transparent 40%),
-        linear-gradient(120deg, #102232, #142638, #20394D);
+        radial-gradient(circle at 90% 10%, rgba(196,61,77,0.18), transparent 40%),
+        linear-gradient(120deg, #101F2E, #142638, #263E50);
     overflow: hidden;
 }
 
@@ -362,7 +365,7 @@
 .contact-note-icon {
     position: relative;
     z-index: 1;
-    color: var(--contact-silver);
+    color: #E18B95;
 }
 
 .contact-note h3,
@@ -409,7 +412,7 @@
     background: linear-gradient(
         90deg,
         transparent,
-        #647987,
+        #C43D4D,
         #FFFFFF,
         transparent
     );
@@ -430,7 +433,7 @@
     display: grid;
     place-items: center;
     border-radius: 11px;
-    background: linear-gradient(145deg, #142638, #304B5F);
+    background: linear-gradient(145deg, #142638, #263E50);
     color: #FFFFFF;
     box-shadow: 0 8px 20px rgba(20,38,56,0.15);
 }
@@ -490,9 +493,9 @@
 
 .contact-field input:focus,
 .contact-field textarea:focus {
-    border-color: var(--contact-steel);
+    border-color: var(--contact-red);
     box-shadow:
-        0 0 0 4px rgba(100,121,135,0.1),
+        0 0 0 4px rgba(196,61,77,0.10),
         0 5px 15px rgba(20,38,56,0.04);
     background: #FFFFFF;
 }
@@ -517,7 +520,7 @@
     gap: 11px;
     border: 1px solid rgba(255,255,255,0.2);
     border-radius: 8px;
-    background: linear-gradient(110deg, #142638, #304B5F);
+    background: linear-gradient(110deg, #C43D4D, #A83243);
     color: #FFFFFF;
     font-size: 13px;
     font-weight: 800;
@@ -549,7 +552,8 @@
 
 .contact-submit:hover {
     transform: translateY(-3px);
-    box-shadow: 0 12px 25px rgba(20,38,56,0.2);
+    background: linear-gradient(110deg, #D64D5D, #B63849);
+    box-shadow: 0 12px 25px rgba(196,61,77,0.23);
 }
 
 .contact-submit svg {
@@ -598,7 +602,7 @@
 }
 
 .contact-form-security svg {
-    color: var(--contact-steel);
+    color: var(--contact-red);
 }
 
 /* =================================

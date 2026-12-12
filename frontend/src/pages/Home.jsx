@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import {
     ShieldCheck,
     Search,
-    Award,
     CheckCircle2,
     ArrowRight,
     LockKeyhole,
@@ -79,10 +78,6 @@ function Home() {
                         <div className="certificate-card">
 
                             <div className="certificate-top">
-                                <div className="certificate-logo">
-                                    <img src="/logo.png" alt="The Net Rider Logo" />
-                                </div>
-
                                 <span className="certificate-label">
                                     VERIFIED DOCUMENT
                                 </span>
@@ -133,6 +128,7 @@ function Home() {
                             <div className="floating-check">
                                 <CheckCircle2 size={22} />
                             </div>
+
                             <div>
                                 <strong>Verified</strong>
                                 <span>Certificate Authentic</span>
@@ -202,7 +198,9 @@ function Home() {
                         <div className="feature-icon">
                             <ShieldCheck size={27} />
                         </div>
+
                         <h3>Authenticity</h3>
+
                         <p>
                             Check whether a certificate is genuine and
                             officially recorded in the system.
@@ -213,7 +211,9 @@ function Home() {
                         <div className="feature-icon">
                             <LockKeyhole size={27} />
                         </div>
+
                         <h3>Security</h3>
+
                         <p>
                             Access certificate information through a
                             secure and controlled verification process.
@@ -224,7 +224,9 @@ function Home() {
                         <div className="feature-icon">
                             <Globe2 size={27} />
                         </div>
+
                         <h3>Accessibility</h3>
+
                         <p>
                             Verify certificate details online without
                             complicated procedures.
@@ -264,10 +266,13 @@ function Home() {
 
                     <div className="step-card">
                         <div className="step-number">01</div>
+
                         <div className="step-icon">
                             <Search size={28} />
                         </div>
+
                         <h3>Enter Certificate ID</h3>
+
                         <p>
                             Enter the unique certificate ID provided
                             on your certificate.
@@ -280,10 +285,13 @@ function Home() {
 
                     <div className="step-card">
                         <div className="step-number">02</div>
+
                         <div className="step-icon">
                             <FileCheck2 size={28} />
                         </div>
+
                         <h3>Verify Information</h3>
+
                         <p>
                             Our system checks the certificate record
                             against the stored information.
@@ -296,10 +304,13 @@ function Home() {
 
                     <div className="step-card">
                         <div className="step-number">03</div>
+
                         <div className="step-icon">
                             <BadgeCheck size={28} />
                         </div>
+
                         <h3>View Verification Result</h3>
+
                         <p>
                             Get the certificate status and available
                             certificate details.
@@ -317,6 +328,7 @@ function Home() {
                 <div className="cta-decoration cta-circle-two"></div>
 
                 <div className="cta-content">
+
                     <div className="cta-icon">
                         <ShieldCheck size={31} />
                     </div>
@@ -338,6 +350,7 @@ function Home() {
                         Verify Certificate Now
                         <ArrowRight size={19} />
                     </Link>
+
                 </div>
 
             </section>

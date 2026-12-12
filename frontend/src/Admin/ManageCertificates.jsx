@@ -561,7 +561,6 @@ function ManageCertificates() {
                                         <th>Category</th>
                                         <th>Certificate Detail</th>
                                         <th>Issue Date</th>
-                                        <th>Expiry Date</th>
                                         <th>Status</th>
                                         <th>Actions</th>
                                     </tr>
@@ -572,7 +571,7 @@ function ManageCertificates() {
                                     {loading ? (
 
                                         <tr>
-                                            <td colSpan="8" className="manage-empty">
+                                            <td colSpan="7" className="manage-empty">
                                                 Loading certificate records...
                                             </td>
                                         </tr>
@@ -580,7 +579,7 @@ function ManageCertificates() {
                                     ) : errorMessage ? (
 
                                         <tr>
-                                            <td colSpan="8" className="manage-empty">
+                                            <td colSpan="7" className="manage-empty">
                                                 Could not load records.
                                             </td>
                                         </tr>
@@ -588,7 +587,7 @@ function ManageCertificates() {
                                     ) : filteredCertificates.length === 0 ? (
 
                                         <tr>
-                                            <td colSpan="8" className="manage-empty">
+                                            <td colSpan="7" className="manage-empty">
                                                 No matching certificates found.
                                             </td>
                                         </tr>
@@ -621,10 +620,6 @@ function ManageCertificates() {
 
                                                 <td>
                                                     {formatDate(certificate.issue_date)}
-                                                </td>
-
-                                                <td>
-                                                    {formatDate(certificate.expiry_date)}
                                                 </td>
 
                                                 <td>
