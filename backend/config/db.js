@@ -22,7 +22,10 @@ const db = mysql.createPool({
 // Test Database Connection
 db.getConnection((err, connection) => {
     if (err) {
-        console.error('MySQL Connection Failed:', err.message);
+        console.error('MySQL Connection Failed:', {
+            code: err.code,
+            message: err.message
+        });
         return;
     }
 
